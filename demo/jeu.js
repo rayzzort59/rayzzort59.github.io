@@ -4,6 +4,7 @@
   MONDES.length = Math.min(MONDES.length, Moteur.MONDES_NB); // les autres mondes attendent dans mondes.js
   const ENCRE = "#2b1426", CREME = "#fff3da", HAUT = 142, MINI = 1330;
   const toile = $("jeu"), g = toile.getContext("2d"), scene = $("scene");
+  const RECUL = .88; // taille du menu, de la carte et de Pitou : recul « A » choisi par l'auteur
   let H = MINI, ech = 1, dpr = 1, KX = 1, KY = 1;
   if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); }; // iPhone d'avant iOS 16, vieux Android
   const enUnites = px => { const b = toile.getBoundingClientRect(); return (px - b.top) * H / b.height; }; // hauteur d'écran -> unités du jeu, encoche déduite
@@ -32,7 +33,7 @@
   function texte(t, x, y, s, coul = "#fff", bord = ENCRE, ep = .2) {
     const cle = t + "|" + s + "|" + coul + "|" + (bord ? ep : 0); let c = mots.get(cle);
     if (!c) {
-      if (mots.size > 70) mots.delete(mots.keys().next().value); const garde = g.font; g.font = s + "px Lilita,Arial Black"; const w = g.measureText(t).width + s * (ep + .2), h = s * 1.7; g.font = garde;
+      if (mots.size > 90) for (const k of [...mots.keys()].slice(0, 40)) mots.delete(k); const garde = g.font; g.font = s + "px Lilita,Arial Black"; const w = g.measureText(t).width + s * (ep + .2), h = s * 1.7; g.font = garde;
       c = document.createElement("canvas"); c.width = Math.max(2, Math.ceil(w * ech / 2) * 2); c.height = Math.max(2, Math.ceil(h * ech / 2) * 2); const x2 = c.getContext("2d"); x2.scale(ech, ech); ecrire(t, c.width / 2 / ech, c.height / 2 / ech, s, coul, bord, ep, x2); mots.set(cle, c);
     }
     const w = c.width / ech, h = c.height / ech; g.drawImage(c, Math.round((x - w / 2) * ech) / ech, Math.round((y - h / 2) * ech) / ech, w, h);
@@ -127,7 +128,7 @@
   const sauve = (() => { try { return JSON.parse(localStorage.getItem("demo-pitou")) || {}; } catch (e) { return {}; } })(); sauve.etoiles = sauve.etoiles || {};
   const garder = () => { try { localStorage.setItem("demo-pitou", JSON.stringify(sauve)); } catch (e) { /* navigation privée */ } };
   let p = null, niv = 0, etat = "accueil", T = 0, offV = 0, vol = null, chutes = [], eclats = [], textes = [], traits = [], pousses = new Map(), arrivee = null, vise = null, scoreV = 0, finT = 0, annonce = null, chargeV = 0, main = 0, echange = 0;
-  const piedsY = () => H - 104, taille = () => Math.min(345, 262 + (H - MINI) * .3), origine = () => ({ x: L / 2, y: piedsY() - taille() - D * .36 });
+  const piedsY = () => H - 104, taille = () => Math.min(345, 262 + (H - MINI) * .3) * .916, origine = () => ({ x: L / 2, y: piedsY() - taille() - D * .36 });
   const ecranY = r => HAUT + cy(r) - offV * RH;
   const calme = () => p && !p.fini && !vol && !traits.length && !eclats.some(e => e.t < 0) && Math.abs(offV - p.off) < .02;
 
@@ -147,7 +148,7 @@
   let mondeLa = -1;
   function commencer(n, revoir = false) {
     if (Vies.n <= 0) return plusDeVies();
-    niv = n; p = new Partie(n, TIRS[n - 1][0], Date.now() & 0xffffff, TIRS[n - 1][3]); p.total = TIRS[n - 1][0]; p.seuils = TIRS[n - 1]; vol = null; chutes = []; eclats = []; textes = []; traits = []; pousses.clear(); arrivee = null; vise = null; pv = null; foudre = null; tuto = TUTOS[n] && (revoir || !(sauve.tutos && sauve.tutos[n])) ? { ...TUTOS[n], i: 0 } : null; tutoT = T; if (tuto && tuto.charge) { p.charge = 1; } scoreV = 0; finT = 0; debutT = T; annonce = null; chargeV = 0; offV = p.off + 6; main = 1;
+    niv = n; p = new Partie(n, TIRS[n - 1][0], Date.now() & 0xffffff, TIRS[n - 1][3]); p.total = TIRS[n - 1][0]; p.seuils = TIRS[n - 1]; vol = null; chutes = []; eclats = []; textes = []; traits = []; pousses.clear(); arrivee = null; vise = null; pv = null; foudre = null; tuto = TUTOS[n] && (revoir || !(sauve.tutos && sauve.tutos[n])) ? { ...TUTOS[n], i: 0 } : null; tutoT = T; if (TUTOS[n]) { if (TUTOS[n].charge) p.charge = 1; const don = TUTOS[n].pouvoir; if (!tuto && don && !Pouvoirs.n(don)) Pouvoirs.ajouter({ [don]: 1 }); } scoreV = 0; finT = 0; debutT = T; annonce = null; chargeV = 0; offV = p.off + 6; main = 1;
     const m = mondeDe(n); Son.couperFanfare(); Son.musique(m); if (m !== mondeLa) { if (mondeLa >= 0) Son.monde(); mondeLa = m; } decor(m, n - debutMonde(m)); sauve.dernier = n; garder(); ecran("jeu"); pitou("repos");
   }
   function ajouterTexte(t, x, y, s, coul) { textes.push({ t, x: Math.max(90, Math.min(L - 90, x)), y, s, coul, a: 0 }); }
@@ -321,7 +322,7 @@
   function accueil() { p = null; menuLa = "accueil"; Son.couperFanfare(); Son.pause(false); decor(0, 0); ecran("accueil"); construireMenu(); pitou("danse", { apres: "danse" }); P.penche = 0; }
   const NOM = (new URLSearchParams(location.search).get("nom") || "Bubble Pitou").split(" "); // titre du jeu ; ?nom= sert seulement aux essais
   function construireMenu() {
-const u = scene.offsetWidth / L, [un, deux] = NOM, avec = true; $("logo").replaceChildren(); let rang = 0; // deux lignes, lettre par lettre
+const u = scene.offsetWidth / L * RECUL, [un, deux] = NOM, avec = true; $("logo").replaceChildren(); let rang = 0; // deux lignes, lettre par lettre
     for (const [mot, h] of [[un, 88], [deux, avec ? 104 : 124]]) { const n = bloc("nom"), k = Math.min(1, 700 / ([...mot].length * h * .97)); [...mot].forEach((c, i) => { const x = titre(c, h * k * u); x.style.animationDelay = rang++ * .08 + "s"; x.style.marginLeft = i ? -2 * u + "px" : 0; x.removeAttribute("role"); n.append(x); }); $("logo").append(n); }
     if (avec) $("logo").append(titre("Démo", 46 * u));
     $("jouer").querySelector("i").replaceChildren(titre("Jouer", 66 * u, 262 * u)); $("jouer").querySelector("small").textContent = "Niveau " + dispo();
@@ -381,7 +382,7 @@ const u = scene.offsetWidth / L, [un, deux] = NOM, avec = true; $("logo").replac
   function chemin(avant = 0, monde = -1) { // avant : niveau qu'on vient de gagner, Pitou en part
     p = null; menuLa = ""; Son.couperFanfare(); Son.pause(false); ecran("chemin"); if (!etages.length) construireChemin(); const max = dispo(), but = avant ? Math.min(MAXI, avant + 1) : max;
     for (const e of etages) if (e.pan) rafraichirEtage(e); $("c-etoiles").textContent = Object.values(sauve.etoiles).reduce((a, b) => a + b, 0);
-    const a = $("avatar"), d = $("defile"), u = scene.offsetWidth / L, vers = n => { const o = ou(n); placer(a, o.x, o.y + 42); }, centre = y => { d.scrollTop = TOUT * u - y * u - d.clientHeight * .56; }, la = monde >= 0 ? monde * ETAPES : etapeDe(avant || max);
+    const a = $("avatar"), d = $("defile"), u = scene.offsetWidth / L, vers = n => { const o = ou(n); placer(a, o.x, o.y + 37); }, centre = y => { d.scrollTop = TOUT * u - y * u - d.clientHeight * .56; }, la = monde >= 0 ? monde * ETAPES : etapeDe(avant || max);
     for (const k of [la - 1, la, la + 1]) montrerEtage(k, true); a.style.transition = "none"; vers(avant || max); centre(monde >= 0 ? monde * ETAPES * ZONE + 480 : ou(avant || max).y); void a.offsetWidth; a.style.transition = "";
     if (avant && avant < MAXI) { const moi = ++trajetNo; setTimeout(() => { if (sous !== "chemin" || moi !== trajetNo) return; vers(but); d.scrollTo({ top: TOUT * u - ou(but).y * u - d.clientHeight * .56, behavior: "smooth" }); Son.bravo(); setTimeout(() => { if (etat === "chemin" && moi === trajetNo) fiche(but); }, 1150); }, 420); } else trajetNo++;
   }
@@ -444,7 +445,7 @@ const u = scene.offsetWidth / L, [un, deux] = NOM, avec = true; $("logo").replac
   function tailler() {
     const vw = innerWidth, vh = toile.getBoundingClientRect().height || innerHeight, w = Math.min(vw, vh * L / MINI); scene.style.width = w + "px"; dpr = Math.min(window.devicePixelRatio || 1, 2.5); H = Math.max(MINI, L * vh / w);
     const W = Math.round(w * dpr), h = Math.round(vh * dpr); if (toile.width !== W || toile.height !== h) { toile.width = W; toile.height = h; cache.clear(); mots.clear(); for (const k in gains) delete gains[k]; } ech = W / L; KX = toile.width / L; KY = toile.height / H; preparer(); scene.style.setProperty("--u", w / L + "px");
-    scene.style.setProperty("--l", w + "px"); scene.style.setProperty("--hh", vh + "px"); mettre("t-mondes", ["Les mondes", 66 * w / L, 480 * w / L]); construireMenu(); if (sous === "boutique" && etat === "boutique") boutique();
+    $("accueil").style.setProperty("--u", w / L * RECUL + "px"); scene.style.setProperty("--l", w + "px"); scene.style.setProperty("--hh", vh + "px"); mettre("t-mondes", ["Les mondes", 66 * w / L, 480 * w / L]); construireMenu(); if (sous === "boutique" && etat === "boutique") boutique();
   }
   // Ce qui sert pendant un tir est préparé avant, un morceau par image : aucun arrêt au premier éclat ni à la première annonce
   let aFaire = [];
@@ -453,6 +454,19 @@ const u = scene.offsetWidth / L, [un, deux] = NOM, avec = true; $("logo").replac
     for (let i = 1; i < 6; i++) l.push(["pouf" + i, D * 1.7]); for (const x of POUVOIRS.liste) l.push(["p-" + x.id, 84], ["p-" + x.id, D * 1.06]); l.push(["eclat", D * 1.35], ["lave", D * 1.12], ["ui/carte", 164]);
     aFaire = [...l.map(([n, w]) => () => net(n, w)), ...["Super !", "Génial !", "Énorme !"].map(t => () => titreGain(t))];
   }
+  // La carte graphique prépare chaque type de dessin la première fois qu'il sert (jusqu'à 120 ms). On les lui montre au menu, un par image, cachés derrière la plaque « Jouer ».
+  const cadre = f => (x, y) => { g.save(); f(x, y); g.restore(); }, aChauffer = [
+    cadre((x, y) => pose("b0", x, y, 60, .1)), cadre((x, y) => { g.globalAlpha = .5; pose("b1", x, y, 60, .1, 1.1); }), cadre((x, y) => pose("roche", x, y, 60)),
+    cadre((x, y) => { g.beginPath(); g.rect(x - 40, y - 30, 80, 60); g.clip(); pose("b2", x, y, 60, .2); g.fillStyle = "rgba(43,20,38,.34)"; g.fillRect(x - 40, y - 30, 80, 60); g.strokeStyle = CREME; g.lineWidth = 5; g.setLineDash([20, 16]); g.beginPath(); g.moveTo(x - 40, y); g.lineTo(x + 40, y); g.stroke(); g.setLineDash([]); }),
+    cadre((x, y) => { boite(x - 60, y - 25, 120, 50, 24, ENCRE, CREME, 6); g.beginPath(); g.roundRect(x - 50, y - 18, 100, 36, 18); g.clip(); g.fillStyle = "#ff8c1e"; g.fillRect(x - 50, y - 18, 40, 36); }),
+    cadre((x, y) => { g.beginPath(); g.arc(x, y, 9, 0, 7); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 4; g.strokeStyle = ENCRE; g.stroke(); g.beginPath(); g.arc(x, y, 38, 0, 7); g.lineWidth = 11; g.stroke(); }),
+    cadre((x, y) => ecrire("+120", x, y, 40, "#ffe14a")), cadre((x, y) => ecrire("0123", x, y, 50, "#fff", null)),
+    cadre((x, y) => { g.globalAlpha = .7; g.translate(x, y); g.scale(.6, .6); texte("+50", 0, 0, 52); const i = titreGain("Super !"); g.drawImage(i, -90, -20, 180, 180 * i.height / i.width); }),
+    cadre((x, y) => { g.translate(x, y); g.scale(.4, .4); g.beginPath(); g.moveTo(-26, 0); g.lineTo(26, 0); g.lineTo(4, 40); g.closePath(); g.fillStyle = CREME; g.lineWidth = 12; g.strokeStyle = ENCRE; g.stroke(); g.fill(); }),
+    ...[.12, .45, .8, 1].map(z => cadre((x, y) => { g.globalAlpha = z < 1 ? 1 : .6; g.translate(x, y); g.scale(z, z); texte("+50", 0, 0, 52); const i = titreGain("Super !"); g.drawImage(i, -90, -20, 180, 180 * i.height / i.width); })),
+    ...[.5, .8, 1].map(z => cadre((x, y) => { g.beginPath(); g.rect(x - 60, y - 40, 120, 80); g.clip(); pose("eclat", x, y, D * 1.35, 1, z); pose("pouf2", x, y, D, 2, z); pose("p-arc", x, y, 60, 1, z); })),
+    cadre((x, y) => { g.translate(x, y); g.scale(-1, 1); g.drawImage(I["fx-eclair"], -80, -20, 160, 40); }), cadre((x, y) => { pose("eclat", x, y, 70, 1); pose("pouf3", x, y, 70, 2); pose("lave", x, y, 60, 3); }),
+  ];
   addEventListener("resize", tailler); tailler();
   let avant = performance.now(), dernier = avant;
   function image1(t) {
@@ -460,7 +474,7 @@ const u = scene.offsetWidth / L, [un, deux] = NOM, avec = true; $("logo").replac
     const dt = Math.min(.05, Math.max(0, (t - avant) / 1000)); avant = t; T += dt; if (sous === "mondes" || sous === "chemin") return;
     g.setTransform(KX, 0, 0, KY, 0, 0); g.clearRect(0, 0, L, H); g.imageSmoothingQuality = "high"; vivrePitou(dt); dessinerVie(dt);
     if (p) dessinerJeu(etat === "fenetre" && !p.fini ? 0 : dt);
-    else if (menuLa === "accueil") { const b = $("jouer").getBoundingClientRect(), t = $("logo").getBoundingClientRect(), y = enUnites(b.top) + 30, z = y - enUnites(t.bottom); if (b.height) dessinerPitou(L / 2 + 14, y, Math.max(150, Math.min(400, z * .69))); }
+    else if (menuLa === "accueil") { const b = $("jouer").getBoundingClientRect(), t = $("logo").getBoundingClientRect(), y = enUnites(b.top) + 30, z = y - enUnites(t.bottom); if (b.height) { dessinerPitou(L / 2 + 14, y, Math.max(150, Math.min(400 * RECUL, z * .69))); if (aChauffer.length && !aFaire.length) aChauffer.shift()(L / 2, enUnites(b.top + b.height * .52)); } }
     else if (menuLa === "boutique") { const y0 = enUnites($("packs").getBoundingClientRect().bottom), z = H - 20 - y0; if (z > 190) dessinerPitou(L / 2 + 14, H - 26, Math.min(360, z * .66)); }
   }
   window.JEU = { get p() { return p; }, get etat() { return etat; }, P, tirer, eruption, commencer, calme, origine, get H() { return H; }, get niv() { return niv; }, accueil, boutique, listeMondes, chemin, dispo, fiche, retour, pauser, get qualite() { return etage; }, lave() { const t = traits[0]; if (!t || t.d <= 0) return null; const [, y] = pointDe(t.pts, t.d), f = Math.min(1, t.d / 620); return { d: t.d, y: HAUT + y - (t.off + (offV - t.off) * f) * RH }; }, carteEntiere() { etages.forEach((e, k) => { if (!e.pan) batirEtage(k); e.pan.hidden = false; }); },

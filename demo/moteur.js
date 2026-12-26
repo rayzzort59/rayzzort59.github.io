@@ -1,7 +1,7 @@
 // Règles du jeu, sans affichage : utilisé par la page et par l'essai automatique (outils/essai-niveaux.mjs).
 (function (racine) {
   "use strict";
-  const COLS = 8, D = 97.5, RH = D * 0.866, L = 780, PLEINE = 20, VUES = 6, LIMITE = 8;
+  const COLS = 9, L = 780, D = L / COLS, RH = D * 0.866, PLEINE = 20, VUES = 7, LIMITE = 9; // 9 boules par rangée : recul « A » choisi par l'auteur le 26/12/2026 (8 avant)
   const VIDE = -1, ROCHE = 9;
 
   function hasard(graine) { // tirage reproductible
@@ -49,12 +49,12 @@
 
   // Niveaux tutoriels : grilles dessinées pour montrer un pouvoir (0 à 3 : couleurs, P : pierre, . : vide)
   const DESSINS = {
-    2: { g: ["00112233", "0112233", ".001122.", "..33.."], main: 3, apres: 1 },
-    6: { g: ["00112233", "0112233", ".3012013", ".213021", "..0312..", "..1203."], main: 0, apres: 2 },
-    9: { g: ["00112233", "1100332", ".PP22PP.", ".0P2P1.", "..0211.."], main: 2, apres: 0 },
-    10: { g: ["01320132", ".1031.2", "..2103..", "..1320.", "..3021..", "..213..", "..0312.."], main: 1, apres: 3 },
-    14: { g: ["00112233", "3301122", "11223300", "2130213", "03120312"], main: 0, apres: 1 },
-    18: { g: ["31200213", "2013120", "00001111", "0000111", "22001133", "222.333"], main: 1, apres: 0 },
+    2: { g: ["000111222", "00111222", ".0011122.", ".33....."], main: 3, apres: 1 },
+    6: { g: ["001122330", "01122330", ".3012013.", ".213021.", "..03120..", "..1203.."], main: 0, apres: 2 },
+    9: { g: ["001222100", "P..22..P", "..P222P..", "..P22P..", "...1.1..."], main: 2, apres: 0 }, // les pierres du milieu ne tiennent que par les boules jaunes
+    10: { g: ["013201320", ".210312.", "..21032..", "..1320..", "..30213..", "..2130..", "..03120.."], main: 1, apres: 3 },
+    14: { g: ["001122330", "33011220", "112233001", "21302130", "031203120"], main: 0, apres: 1 },
+    18: { g: ["312003213", "20133102", "000001111", "00001111", "2222.3333"], main: 1, apres: 0 }, // le creux touche les quatre couleurs
   };
 
   class Partie {
@@ -64,12 +64,12 @@
       for (let essai = 0; essai < FORMES.length; essai++) { // une forme qui laisserait trop peu de boules est remplacée par la suivante
       const F = FORMES[(R.forme + v * 5 + essai) % FORMES.length]; for (const l of this.g) l.fill(VIDE);
       for (let r = 0; r < R.rangs; r++) for (let c = 0; c < larg(r); c++) {
-        if (!F(r, c + (r & 1 ? .5 : 0) - 3.5, R.rangs, c)) continue;
+        if (!F(r, (c + (r & 1 ? .5 : 0) - (COLS - 1) / 2) * 7 / (COLS - 1), R.rangs, c)) continue;
         const v = voisins(r, c).map(([a, b]) => this.g[a][b]).filter(x => x >= 0);
         this.g[r][c] = v.length && h() < R.groupe ? v[Math.floor(h() * v.length)] : Math.floor(h() * R.couleurs);
       }
       this.detacher(); // retire ce qui flotte dès le départ
-      let nb = 0; this.chaque(() => nb++); if (nb >= R.rangs * 4.2 && this.bas() >= R.rangs - 2) break; }
+      let nb = 0; this.chaque(() => nb++); if (nb >= R.rangs * 4.7 && this.bas() >= R.rangs - 2) break; }
       const dessin = DESSINS[n]; if (dessin) { for (const l of this.g) l.fill(VIDE); dessin.g.forEach((l, r) => [...l].forEach((x, c) => { if (c < larg(r) && x !== ".") this.g[r][c] = x === "P" ? ROCHE : +x; })); this.detacher(); }
       const libres = []; if (!dessin) this.chaque((r, c) => { if (r > 0) libres.push([r, c]); });
       const parRang = {}; // jamais un mur : 3 pierres au plus par rangée
