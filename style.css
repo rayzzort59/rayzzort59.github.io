@@ -41,6 +41,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes monte{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(22px,-42svh)}85%{opacity:1}100%{transform:translate(-8px,-84svh);opacity:0}}
 .coulure{position:absolute;left:0;right:0;top:calc(100% - 34px);height:140px;background:url(images/coulure.svg) 50% 0/800px 140px repeat-x;pointer-events:none}
 
+/* couleur de chaque décor en attendant son image */
+.hero{background:#ef8a66}.pouvoirs{background:#3a1a78}.gratuit{background:#141433}.ciel{background:#fbab9f}
+
 /* rien ne dépasse sur les côtés, mais la lave et les nuages débordent en haut et en bas */
 .hero,.ciel{overflow-x:clip;overflow-y:visible}
 
