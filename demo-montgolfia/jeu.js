@@ -497,6 +497,10 @@
 
   const continuer = () => chemin(), entame = () => p && !p.fini && p.joues > 0;
   $("jouer").onclick = continuer; $("voir").onclick = () => chemin(); $("acheter").onclick = () => { location.href = "../#montgolfia"; }; $("retour").onclick = $("b-retour").onclick = $("c-menu").onclick = accueil; $("aide").onclick = aide;
+  $("croix").onclick = () => {
+    const partir = () => { location.href = "../#montgolfia"; }; if (etat !== "jeu" || !p || p.fini || !entame()) return partir();
+    prise = choix = arme = null; Son.pause(true); fenetre("Quitter ?", [bloc("gras", "Tes niveaux gagnés sont gardés."), bloc("petit", "Seule la partie en cours sera perdue.")], { deux: [["Continuer", () => { Son.pause(false); ecran("jeu"); }], ["Quitter", partir]] });
+  };
   $("son").onclick = () => fenetre("Réglages", reglages(), { ronds: [["btn-fermer", "Fermer", fermer]] });
   const quitter = f => () => { if (entame()) Vies.perdre(); f(); };
   const pauser = () => { if (etat !== "jeu" || !p || p.fini) return; prise = choix = arme = null; Son.pause(true); fenetre("Pause", [bloc("", MONDES[mondeDe(niv)].nom + ", niveau " + niv), reglages(), bloc("petit", entame() ? "" : "")], { grand: ["Reprendre", () => { Son.pause(false); ecran("jeu"); }], ronds: [["btn-spin", "Rejouer", quitter(() => commencer(niv))], ["btn-menu", "Carte", quitter(() => chemin())]] }); };

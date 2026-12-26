@@ -141,3 +141,7 @@ button:hover{filter:brightness(1.08)}button:active{filter:brightness(.92)}button
 
 /* demo : pas de compteur de vies */
 #accueil .haut{justify-content:center}
+
+/* demo : la croix, en haut a droite ; en partie, a gauche du bouton pause */
+#croix{position:absolute;z-index:2;right:calc(var(--u)*22);top:calc(var(--sat) + var(--u)*14)}#scene.enjeu #croix{right:calc(var(--u)*140)}#fenetre{z-index:3}
+#chemin>.haut{padding-right:calc(var(--u)*146)}
