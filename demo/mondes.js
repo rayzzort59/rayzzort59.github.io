@@ -1,0 +1,1 @@
+const MONDES=[{"nom": "L’île aux volcans", "vie": "braise", "decors": [{"f": "m01-1", "c": "rgb(41,34,29)"}, {"f": "m01-2", "c": "rgb(49,27,23)"}, {"f": "m01-3", "c": "rgb(38,23,12)"}, {"f": "m01-4", "c": "rgb(41,19,10)"}]}];

@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .barre{position:sticky;top:0;z-index:9;background:var(--encre);border-bottom:4px solid var(--orange);padding:env(safe-area-inset-top) var(--cote) 0;font:400 18px/1 var(--titre)}
 .barre>div{display:flex;align-items:center;justify-content:center;gap:34px;height:calc(var(--barre) - 4px);max-width:1360px;margin:auto}
 .barre a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--creme);text-decoration:none}.barre a:hover{color:var(--or)}
-.barre .site{font-size:26px}.barre nav{display:none}
+.barre .site{font-size:26px}.barre nav{display:none}.barre a.or{color:var(--or)}.essai{margin-top:44px;font-size:20px;min-height:54px;padding-inline:30px;text-align:center}
 
 .scene{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(56px,8svh,96px) var(--cote)}
 .decor{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
@@ -23,8 +23,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bulle{position:relative;max-width:350px;padding:12px 22px 13px;background:var(--creme);color:var(--encre);border:3px solid var(--encre);border-radius:22px;font:400 19px/1.3 var(--titre);text-wrap:balance}
 .bulle::before,.bulle::after{content:"";position:absolute;left:50%;top:100%;width:28px;height:16px;margin-left:-14px;background:var(--encre);clip-path:polygon(0 0,100% 0,50% 100%)}
 .bulle::after{width:20px;height:11px;margin-left:-10px;margin-top:-1px;background:var(--creme)}
-.plaque{display:flex;align-items:center;justify-content:center;width:clamp(168px,26svh,250px);aspect-ratio:1000/554;background:url(images/plaque.webp) center/100% 100% no-repeat}
-.plaque img{width:60%;margin-bottom:1%}.plaque:hover img{transform:translateY(-3px)}
+.plaque{display:flex;flex-direction:column;gap:3%;align-items:center;justify-content:center;color:var(--creme);text-decoration:none;font:400 clamp(13px,1.9svh,18px)/1.1 var(--titre);width:clamp(168px,26svh,250px);aspect-ratio:1000/554;background:url(images/plaque.webp) center/100% 100% no-repeat}
+.plaque img{width:52%}.plaque:hover img{transform:translateY(-3px)}
 .capsule{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 24px;background:var(--encre);color:var(--creme);border:3px solid var(--creme);border-radius:99px;font:400 17px/1.2 var(--titre);text-decoration:none}
 .capsule.ouvert{background:var(--orange);color:var(--encre);border-color:var(--encre)}.capsule.ouvert:hover{background:var(--or);color:var(--encre)}
 .magasins{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}

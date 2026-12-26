@@ -1,0 +1,116 @@
+{
+ "music_base": {
+  "groupe": "musique",
+  "boucle": true,
+  "debutBoucle": 0,
+  "echantillons": 1184238,
+  "decalageEncodeur": 1105,
+  "bpm": 71.5,
+  "tonique": 5,
+  "tonalite": "fa majeur"
+ },
+ "music_orbite": {
+  "groupe": "musique",
+  "boucle": true,
+  "debutBoucle": 0,
+  "echantillons": 1058399,
+  "decalageEncodeur": 1105,
+  "bpm": 140.0,
+  "tonique": 11,
+  "tonalite": "si majeur"
+ },
+ "music_super": {
+  "groupe": "musique",
+  "boucle": true,
+  "debutBoucle": 0,
+  "echantillons": 1070890,
+  "decalageEncodeur": 1105,
+  "bpm": 98.8,
+  "tonique": 7,
+  "tonalite": "sol majeur"
+ },
+ "music_supernova": {
+  "groupe": "musique",
+  "boucle": true,
+  "debutBoucle": 0,
+  "echantillons": 1026328,
+  "decalageEncodeur": 1105,
+  "bpm": 165.0,
+  "tonique": 7,
+  "tonalite": "sol majeur"
+ },
+ "jingle_gain_big": {
+  "groupe": "effets"
+ },
+ "jingle_gain_mega": {
+  "groupe": "effets"
+ },
+ "jingle_gain_epic": {
+  "groupe": "effets"
+ },
+ "sfx_bloup": {
+  "groupe": "effets"
+ },
+ "sfx_clic": {
+  "groupe": "effets"
+ },
+ "sfx_etoiles": {
+  "groupe": "effets"
+ },
+ "sfx_glisse": {
+  "groupe": "effets"
+ },
+ "sfx_souffle": {
+  "groupe": "effets"
+ },
+ "sfx_tic": {
+  "groupe": "effets"
+ },
+ "sfx_tock": {
+  "groupe": "effets"
+ },
+ "note_kalimba_1": {
+  "groupe": "effets",
+  "hz": 524.59
+ },
+ "note_kalimba_2": {
+  "groupe": "effets",
+  "hz": 657.92
+ },
+ "note_kalimba_3": {
+  "groupe": "effets",
+  "hz": 783.8
+ },
+ "note_kalimba_4": {
+  "groupe": "effets",
+  "hz": 985.43
+ },
+ "note_harpe_1": {
+  "groupe": "effets",
+  "hz": 393.78
+ },
+ "note_harpe_2": {
+  "groupe": "effets",
+  "hz": 662.2
+ },
+ "note_harpe_3": {
+  "groupe": "effets",
+  "hz": 660.08
+ },
+ "note_harpe_4": {
+  "groupe": "effets",
+  "hz": 787.54
+ },
+ "note_marimba_1": {
+  "groupe": "effets",
+  "hz": 394.29
+ },
+ "note_marimba_2": {
+  "groupe": "effets",
+  "hz": 526.84
+ },
+ "note_cloche_1": {
+  "groupe": "effets",
+  "hz": 416.47
+ }
+}

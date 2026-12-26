@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rayzzort Game : Bubble Pitou et Montgolfia</title>
-<meta name="description" content="Bubble Pitou, le jeu mobile où un petit volcan fait éclater les boules de lave à travers 12 mondes. Et Montgolfia, le prochain jeu, qui se prépare.">
+<meta name="description" content="Bubble Pitou, le jeu mobile où un petit volcan fait éclater les boules de lave à travers 12 mondes. Joue à la démo dans ton navigateur. Et Montgolfia, le prochain jeu, qui se prépare.">
 <meta name="theme-color" content="#2b1426">
 <meta property="og:title" content="Rayzzort Game">
 <meta property="og:site_name" content="Rayzzort Game">
@@ -24,7 +24,7 @@
 </head>
 <body>
 <header class="barre"><div><a class="site" href="#haut">Rayzzort Game</a>
-  <nav aria-label="Sections"><a href="#jouer">Comment jouer</a><a href="#pouvoirs">Les pouvoirs</a><a href="#mondes">Les mondes</a><a href="#montgolfia">Montgolfia</a></nav></div></header>
+  <nav aria-label="Sections"><a class="or" href="demo/">Jouer à la démo</a><a href="#jouer">Comment jouer</a><a href="#pouvoirs">Les pouvoirs</a><a href="#mondes">Les mondes</a><a href="#montgolfia">Montgolfia</a></nav></div></header>
 <main id="haut">
   <section class="scene hero">
     <img class="decor" src="images/decor-ile.webp" width="1920" height="1080" alt="">
@@ -33,7 +33,7 @@
     <div class="bloc">
       <h1 class="logo"><img src="images/logo.webp" width="1089" height="482" alt="Bubble Pitou"></h1>
       <p class="bulle">Vise, tire et fais éclater les boules de lave avec moi !</p>
-      <a class="plaque" href="#jouer"><img src="images/mot-decouvrir.webp" width="1182" height="187" alt="Découvrir Bubble Pitou"></a>
+      <a class="plaque" href="demo/"><img src="images/mot-jouer-demo.webp" width="670" height="156" alt="Jouer"><small>Démo gratuite</small></a>
       <p class="capsule" data-sortie>Bientôt sur Android et iPhone</p>
     </div>
     <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-repos-fixe.webp"><img src="images/pitou-repos.webp" width="760" height="820" alt="Pitou, le petit volcan, lève les bras de joie"></picture>
@@ -54,6 +54,7 @@
           <li><span class="numero" style="--b:url(images/b1.webp)">4</span><h3>Réveille le volcan</h3><p>La jauge est pleine ? Touche Pitou, c’est l’éruption !</p></li>
       </ol>
     </div>
+    <a class="capsule ouvert essai" href="demo/">À toi de jouer : essaie la démo</a>
   </section>
 
   <section class="scene pouvoirs" id="pouvoirs">
@@ -92,6 +93,7 @@
     <h2 class="lettrage"><img src="images/mot-gratuit.webp" width="932" height="157" alt="Gratuit" loading="lazy"></h2>
     <p class="chapeau">Du niveau 1 au niveau 250, sans payer.</p>
     <p class="detail">Pas de publicité, pas de compte, pas besoin de connexion. Les achats de vies et de pouvoirs sont facultatifs.</p>
+    <a class="capsule ouvert" href="demo/">Jouer à la démo : 21 niveaux</a>
     <div class="magasins"><p class="capsule" data-magasin="googlePlay" data-nom="Jouer sur Android">Bientôt sur Google Play</p><p class="capsule" data-magasin="appStore" data-nom="Jouer sur iPhone">Bientôt sur l’App Store</p></div>
     <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-dort-fixe.webp"><img src="images/pitou-dort.webp" width="562" height="560" alt="Pitou fait la sieste" loading="lazy"></picture>
   </section>
