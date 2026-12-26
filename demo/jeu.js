@@ -103,7 +103,8 @@
   const fichier = d => { const k = window.devicePixelRatio || 1; return "assets/mondes/" + (d.p && scene.offsetWidth * k <= 900 && innerHeight * k <= 1600 ? "p/" : "") + d.f + ".webp"; }; // petit écran : décor en 900 x 1600
   async function decor(m, k) {
     const d = MONDES[m].decors[k % MONDES[m].decors.length]; if (decorLa === d.f) return; decorLa = d.f; const i = $("d" + (1 - devant)); i.src = fichier(d); try { await i.decode(); } catch (e) { /* l'image arrive quand même */ }
-    if (decorLa !== d.f) return; i.classList.add("la"); const vieux = $("d" + devant); vieux.classList.remove("la"); devant = 1 - devant; setTimeout(() => { if (decorLa === d.f) vieux.removeAttribute("src"); }, 800); // un seul décor en mémoire document.body.style.background = d.c; vie(MONDES[m].vie);
+    if (decorLa !== d.f) return; i.classList.add("la"); const vieux = $("d" + devant); vieux.classList.remove("la"); devant = 1 - devant; setTimeout(() => { if (decorLa === d.f) vieux.removeAttribute("src"); }, 800); // un seul décor en mémoire
+    document.body.style.background = d.c; vie(MONDES[m].vie);
   }
   // Qualité automatique : si le téléphone peine, moins d'ambiance, puis 30 images régulières. Jamais de flou.
   let debutT = 0, etage = 0; const J = { n: 0, s: 0, lents: 0, bon: 0, fige: false };
@@ -201,7 +202,8 @@
   function humeur() { if (p.fini || P.cible) return; if (p.charge >= 1) { if (P.geste !== "rouge") pitou("rouge", { apres: "rouge" }); } else if (p.tirs <= 3 && P.geste === "repos") pitou("espoir", { apres: "espoir" }); }
   function eruption() {
     if (!calme() || p.charge < 1 || (tuto && !attend("eruption"))) return; tutoFait("eruption"); const o = origine(); pitou("joie", { fois: 1, apres: "repos" }); vise = null; Son.eruption(); Son.boules();
-    const offAv = p.off, e = p.eruption(o.x, o.y - HAUT); traits = e.traits.map(t => ({ ...t, d: -500, off: offAv })); // au départ, la boule sort du cratère ; ensuite elle suit la grille qui bouge for (const b of e.eclats) b.long += 500; montrer(e); setTimeout(() => { if (e.points) ajouterTexte("+" + e.points, L / 2, HAUT + 300, 84, "#ffe14a"); }, 900);
+    const offAv = p.off, e = p.eruption(o.x, o.y - HAUT); traits = e.traits.map(t => ({ ...t, d: -500, off: offAv })); // au départ, la boule sort du cratère ; ensuite elle suit la grille qui bouge
+    for (const b of e.eclats) b.long += 500; montrer(e); setTimeout(() => { if (e.points) ajouterTexte("+" + e.points, L / 2, HAUT + 300, 84, "#ffe14a"); }, 900);
   }
 
   // ---------- doigt et souris ----------
@@ -246,7 +248,7 @@
     g.restore();
   }
   function dessinerJeu(dt) {
-    offV += (p.off - offV) * Math.min(1, dt * 7); if (Math.abs(p.off - offV) < .01) offV = p.off;
+    if (!(traits.length && eclats.some(e => e.t < 0))) offV += (p.off - offV) * Math.min(1, dt * 7); if (Math.abs(p.off - offV) < .01) offV = p.off;
     dessinerGrille(dt); dessinerVisee(); const o = origine();
     P.penche += (((vise !== null && calme()) ? vise * .09 : 0) - P.penche) * Math.min(1, dt * 10);
     // boules qui tombent, derrière Pitou
