@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rayzzort Game : Bubble Pitou et Montgolfia</title>
-<meta name="description" content="Bubble Pitou, le jeu mobile où un petit volcan fait éclater les boules de lave à travers 12 mondes. Joue à la démo dans ton navigateur. Et Montgolfia, le prochain jeu, qui se prépare.">
+<meta name="description" content="Bubble Pitou, le jeu mobile où un petit volcan fait éclater les boules de lave à travers 12 mondes. Et Montgolfia, le prochain jeu, qui se prépare. Joue aux deux démos dans ton navigateur.">
 <meta name="theme-color" content="#2b1426">
 <meta property="og:title" content="Rayzzort Game">
 <meta property="og:site_name" content="Rayzzort Game">
@@ -24,7 +24,7 @@
 </head>
 <body>
 <header class="barre"><div><a class="site" href="#haut">Rayzzort Game</a>
-  <nav aria-label="Sections"><a class="or" href="demo/">Jouer à la démo</a><a href="#jouer">Comment jouer</a><a href="#pouvoirs">Les pouvoirs</a><a href="#mondes">Les mondes</a><a href="#montgolfia">Montgolfia</a></nav></div></header>
+  <nav aria-label="Sections"><a class="or" href="demo/">Démo Bubble Pitou</a><a href="#jouer">Comment jouer</a><a href="#pouvoirs">Les pouvoirs</a><a href="#mondes">Les mondes</a><a href="#montgolfia">Montgolfia</a></nav></div></header>
 <main id="haut">
   <section class="scene hero">
     <img class="decor" src="images/decor-ile.webp" width="1920" height="1080" alt="">
@@ -34,9 +34,9 @@
       <h1 class="logo"><img src="images/logo.webp" width="1089" height="482" alt="Bubble Pitou"></h1>
       <p class="bulle">Vise, tire et fais éclater les boules de lave avec moi !</p>
       <a class="plaque" href="demo/"><img src="images/mot-jouer-demo.webp" width="670" height="156" alt="Jouer"><small>Démo gratuite</small></a>
-      <p class="capsule" data-sortie>Bientôt sur Android et iPhone</p>
+      <p class="capsule" data-sortie>Bientôt sur Android</p>
     </div>
-    <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-repos-fixe.webp"><img src="images/pitou-repos.webp" width="760" height="820" alt="Pitou, le petit volcan, lève les bras de joie"></picture>
+    <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-repos-fixe.webp"><source media="(max-width:899px)" srcset="images/pitou-repos-tel.webp"><img src="images/pitou-repos.webp" width="760" height="820" alt="Pitou, le petit volcan, lève les bras de joie"></picture>
     <div class="coulure"></div>
   </section>
 
@@ -94,18 +94,18 @@
     <p class="chapeau">Du niveau 1 au niveau 250, sans payer.</p>
     <p class="detail">Pas de publicité, pas de compte, pas besoin de connexion. Les achats de vies et de pouvoirs sont facultatifs.</p>
     <a class="capsule ouvert" href="demo/">Jouer à la démo : 21 niveaux</a>
-    <div class="magasins"><p class="capsule" data-magasin="googlePlay" data-nom="Jouer sur Android">Bientôt sur Google Play</p><p class="capsule" data-magasin="appStore" data-nom="Jouer sur iPhone">Bientôt sur l’App Store</p></div>
-    <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-dort-fixe.webp"><img src="images/pitou-dort.webp" width="562" height="560" alt="Pitou fait la sieste" loading="lazy"></picture>
+    <div class="magasins"><p class="capsule" data-magasin="googlePlay" data-nom="Jouer sur Android">Bientôt sur Google Play</p><p class="capsule" hidden data-magasin="appStore" data-nom="Jouer sur iPhone">Bientôt sur l’App Store</p></div>
+    <picture class="pitou"><source media="(prefers-reduced-motion:reduce)" srcset="images/pitou-dort-fixe.webp"><source media="(max-width:899px)" srcset="images/pitou-dort-tel.webp"><img src="images/pitou-dort.webp" width="562" height="560" alt="Pitou fait la sieste" loading="lazy"></picture>
   </section>
 
   <section class="scene ciel" id="montgolfia">
     <img class="decor" src="images/decor-ciel.webp" width="2400" height="1340" alt="" loading="lazy"><div class="nuages"></div>
     <img class="flotte b1" src="images/ballon0.webp" width="260" height="360" alt="" loading="lazy"><img class="flotte b2" src="images/ballon3.webp" width="261" height="360" alt="" loading="lazy"><img class="flotte b3" src="images/ballon2.webp" width="260" height="360" alt="" loading="lazy">
     <h2 class="lettrage"><img src="images/mot-montgolfia.webp" width="1212" height="151" alt="Montgolfia" loading="lazy"></h2>
-    <p class="chapeau">Mon prochain jeu</p>
+    <p class="chapeau">Mon prochain jeu, en préparation</p>
     <p class="bulle">Prépare-toi à un tour du monde !</p>
     <div class="voyage">
-      <picture class="renard"><source media="(prefers-reduced-motion:reduce)" srcset="images/renard-repos-fixe.webp"><img src="images/renard-repos.webp" width="513" height="665" alt="Le renard aviateur de Montgolfia" loading="lazy"></picture>
+      <picture class="renard"><source media="(prefers-reduced-motion:reduce)" srcset="images/renard-repos-fixe.webp"><source media="(max-width:899px)" srcset="images/renard-repos-tel.webp"><img src="images/renard-repos.webp" width="513" height="665" alt="Le renard aviateur de Montgolfia" loading="lazy"></picture>
       <div class="ecrans">
         <img src="images/montgolfia/m1.webp" width="720" height="1280" alt="Montgolfia : une partie à la fête foraine" loading="lazy">
         <img src="images/montgolfia/m2.webp" width="720" height="1280" alt="Montgolfia : le menu du jeu" loading="lazy">
@@ -113,7 +113,7 @@
         <img src="images/montgolfia/m4.webp" width="720" height="1280" alt="Montgolfia : une explosion de pièces dans la galaxie" loading="lazy">
       </div>
     </div>
-    <p class="capsule">En préparation</p>
+    <a class="rouge" href="demo-montgolfia/"><b>Jouer</b><small>Démo gratuite</small></a>
   </section>
 </main>
 <footer class="pied"><a href="#haut">Revenir en haut</a><a href="confidentialite-bubble-pitou.html">Confidentialité</a><a data-legal hidden href="mentions-legales.html">Mentions légales</a><a data-contact hidden>Me contacter</a></footer>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Montgolfia, démo">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#2b1426">
+<title>Montgolfia, la démo - Rayzzort Game</title>
+<meta name="description" content="Joue à la démo de Montgolfia dans ton navigateur : le premier monde, 15 niveaux, gratuit et sans inscription.">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="style.css?v=b1b71faf">
+<link rel="stylesheet" href="ciel.css?v=b1b71faf">
+</head>
+<body>
+<div id="scene">
+  <img id="d0" class="decor" alt=""><img id="d1" class="decor" alt="">
+  <canvas id="jeu"></canvas>
+  <button id="pause" class="icone" aria-label="Pause" hidden><img src="assets/ui/btn-menu.webp" alt=""></button>
+
+  <section id="accueil" class="ecran" hidden>
+    <div class="haut">
+      <button id="c-vies" hidden class="compteur" aria-label="Vies : ouvrir la boutique"><img src="assets/ui/coeur.webp" alt=""><b class="n-vies"></b><small class="chrono"></small></button>
+      <div class="compteur etoiles"><img src="assets/piece.webp" alt="Pièces"><b class="n-pieces"></b></div>
+      <div class="compteur etoiles"><img src="assets/prix.webp" alt="Étoiles"><b id="n-etoiles"></b></div>
+    </div>
+    <div class="titre" id="logo"></div>
+    <div class="menu">
+      <div class="ligne">
+        <button id="aide" class="icone" aria-label="Comment jouer"><img src="assets/ui/ico-infos.webp" alt=""></button>
+        <button id="jouer" class="plaque volcan" aria-label="Jouer"><i></i><small></small></button>
+        <button id="son" class="icone" aria-label="Réglages du son"><img src="assets/ui/ico-reglages.webp" alt=""></button>
+      </div>
+      <div class="ligne"><button id="voir" class="plaque" aria-label="Carte des niveaux"></button><button id="acheter" class="plaque" aria-label="Retour au site"></button></div>
+    </div>
+  </section>
+
+  <section id="chemin" class="ecran" hidden>
+    <div id="defile"><div id="piste"></div></div>
+    <div class="haut"><button class="icone" id="c-menu" aria-label="Retour au menu"><img src="assets/ui/btn-menu.webp" alt=""></button>
+      <button id="c-vies2" hidden class="compteur" aria-label="Vies : ouvrir la boutique"><img src="assets/ui/coeur.webp" alt=""><b class="n-vies"></b><small class="chrono"></small></button>
+      <div class="compteur etoiles"><img src="assets/prix.webp" alt="Étoiles"><b id="c-etoiles"></b></div></div>
+  </section>
+
+  <section id="mondes" class="ecran plein" hidden>
+    <header><button class="icone" id="retour" aria-label="Retour au menu"><img src="assets/ui/btn-fermer.webp" alt=""></button><div class="titre" id="t-mondes"></div></header>
+    <div id="liste"></div>
+  </section>
+
+  <section id="boutique" class="ecran" hidden>
+    <header><button class="icone" id="b-retour" aria-label="Retour au menu"><img src="assets/ui/btn-fermer.webp" alt=""></button><div class="titre" id="t-boutique"></div></header>
+    <div class="onglets"><button id="o-vies" class="plaque" aria-label="Vies"></button><button id="o-bonus" class="plaque" aria-label="Bonus"></button><button id="o-lots" class="plaque" aria-label="Packs"></button></div>
+    <div class="reste"><div class="compteur"><img src="assets/ui/coeur.webp" alt="Vies"><b class="n-vies"></b><small class="chrono"></small></div></div>
+    <div class="reste" id="bourse"><div class="compteur etoiles"><img src="assets/piece.webp" alt="Pièces"><b class="n-pieces"></b></div></div>
+    <div id="packs"></div>
+  </section>
+
+  <section id="fenetre" class="ecran voile" hidden>
+    <div id="carte"><div class="titre" id="f-titre"></div><div id="f-corps"></div><div id="f-boutons"></div></div>
+  </section>
+  <div id="tourne">Tourne ton téléphone pour jouer avec Pitou.</div>
+  <p id="attente">Chargement…</p>
+</div>
+<script src="mondes.js?v=b1b71faf"></script>
+<script src="niveaux.js?v=b1b71faf"></script>
+<script src="moteur.js?v=b1b71faf"></script>
+<script src="son.js?v=b1b71faf"></script>
+<script src="vies.js?v=b1b71faf"></script>
+<script src="da.js?v=b1b71faf"></script>
+<script src="jeu.js?v=b1b71faf"></script>
+<script src="telephone.js?v=b1b71faf"></script>
+</body>
+</html>

@@ -337,7 +337,7 @@ const u = scene.offsetWidth / L * RECUL, [un, deux] = NOM, avec = true; $("logo"
       const deja = sauve.etoiles[niv], e = p.etoiles(); sauve.etoiles[niv] = Math.max(sauve.etoiles[niv] || 0, e); const der = niv === MAXI; if (!der) sauve.dernier = niv + 1; garder();
       const x = bloc("prix"); x.setAttribute("aria-label", e + " étoiles sur 3"); for (let i = 0; i < e; i++) { const s = image("prix"); s.style.animationDelay = .15 + i * .22 + "s"; x.append(s); }
       const change = dernierDuMonde(niv) && !der; let cadeau = null; if (dernierDEtape(niv) && !deja) { const c = POUVOIRS.liste[etapeDe(niv) % POUVOIRS.liste.length]; Pouvoirs.ajouter({ [c.id]: 1 }); cadeau = bloc("cadeau"); cadeau.append(image("p-" + c.id), bloc("", "Cadeau : 1 " + c.nom)); }
-      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite : 250 niveaux et 12 mondes, bientôt sur Android et iPhone.")], { grand: ["Le site", () => { location.href = "../"; }], ronds: [encore, menu] }); return; }
+      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite : 250 niveaux et 12 mondes, bientôt sur Android.")], { grand: ["Le site", () => { location.href = "../"; }], ronds: [encore, menu] }); return; }
       fenetre("Gagné !", [x, bloc("points", p.score.toLocaleString("fr-FR")), bloc("", change ? "Nouveau monde : " + MONDES[m + 1].nom : p.tirs > 1 ? p.tirs + " tirs en réserve" : ""), ...(cadeau ? [cadeau] : [])], { grand: der ? ["Carte", () => chemin()] : ["Suivant", () => chemin(niv)], ronds: [encore, menu] });
     } else {
       const n = Vies.n; fenetre("Raté !", [bloc("", p.fini === "plein" ? "Les boules ont dépassé la ligne." : "Il n’y a plus de tirs."), bloc("gras", "Recommence autant que tu veux !")],
