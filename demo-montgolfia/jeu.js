@@ -414,7 +414,7 @@
     if (p.fini === "gagne") {
       const e = p.etoiles(); sauve.etoiles[niv] = Math.max(sauve.etoiles[niv] || 0, e); const der = niv === MAXI; if (!der) sauve.dernier = niv + 1; garder(); Bonus.ajouter("pieces", VIES.gain);
       const x = bloc("prix"); x.setAttribute("aria-label", e + " étoiles sur 3"); for (let i = 0; i < e; i++) { const s = image("prix"); s.style.animationDelay = .15 + i * .22 + "s"; x.append(s); }
-      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite du tour du monde arrive bientôt sur Android.")], { grand: ["Le site", () => { location.href = "../#montgolfia"; }], ronds: [encore, menu] }); return; }
+      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite du tour du monde arrive bientôt sur Android.")], { grand: ["Le site", () => { location.href = "../montgolfia.html"; }], ronds: [encore, menu] }); return; }
       const change = dernierDuMonde(niv) && !der;
       fenetre("Gagné !", [x, bloc("points", p.score.toLocaleString("fr-FR")), gainPieces("+ " + VIES.gain + " pièces"), bloc("", change ? "Nouveau monde : " + MONDES[m + 1].nom : p.restant > 1 ? p.restant + " coups en réserve" : "")], { grand: der ? ["Carte", () => chemin()] : ["Suivant", () => chemin(niv)], ronds: [encore, menu] });
     } else {
@@ -496,9 +496,9 @@
   }
 
   const continuer = () => chemin(), entame = () => p && !p.fini && p.joues > 0;
-  $("jouer").onclick = continuer; $("voir").onclick = () => chemin(); $("acheter").onclick = () => { location.href = "../#montgolfia"; }; $("retour").onclick = $("b-retour").onclick = $("c-menu").onclick = accueil; $("aide").onclick = aide;
+  $("jouer").onclick = continuer; $("voir").onclick = () => chemin(); $("acheter").onclick = () => { location.href = "../montgolfia.html"; }; $("retour").onclick = $("b-retour").onclick = $("c-menu").onclick = accueil; $("aide").onclick = aide;
   $("croix").onclick = () => {
-    const partir = () => { location.href = "../#montgolfia"; }; if (etat !== "jeu" || !p || p.fini || !entame()) return partir();
+    const partir = () => { location.href = "../montgolfia.html"; }; if (etat !== "jeu" || !p || p.fini || !entame()) return partir();
     prise = choix = arme = null; Son.pause(true); fenetre("Quitter ?", [bloc("gras", "Tes niveaux gagnés sont gardés."), bloc("petit", "Seule la partie en cours sera perdue.")], { deux: [["Continuer", () => { Son.pause(false); ecran("jeu"); }], ["Quitter", partir]] });
   };
   $("son").onclick = () => fenetre("Réglages", reglages(), { ronds: [["btn-fermer", "Fermer", fermer]] });

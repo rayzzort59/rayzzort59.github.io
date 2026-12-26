@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Montgolfia, le jeu - Rayzzort Game</title>
+<meta name="description" content="Prépare-toi à un tour du monde avec Montgolfia : aligne les symboles, crée des pouvoirs et essaie la démo dans ton navigateur.">
+<meta name="theme-color" content="#120d14">
+<meta property="og:title" content="Montgolfia, le jeu - Rayzzort Game">
+<meta property="og:site_name" content="Rayzzort Game">
+<meta property="og:description" content="Prépare-toi à un tour du monde avec Montgolfia : aligne les symboles, crée des pouvoirs et essaie la démo dans ton navigateur.">
+<link rel="icon" href="images/icone-192.png">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preload" href="fonts/lilita-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- adresse -->
+<link rel="canonical" href="https://rayzzort59.github.io/montgolfia.html">
+<meta property="og:url" content="https://rayzzort59.github.io/montgolfia.html">
+<meta property="og:image" content="https://rayzzort59.github.io/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /adresse -->
+</head>
+<body>
+<header class="barre"><a class="site" href="./">Rayzzort Game</a>
+  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details></nav>
+  <details class="court"><summary aria-label="Menu"><span class="burger"><i></i><i></i><i></i></span></summary><div class="liste"><a href="./">Accueil</a><a href="bubble-pitou.html">Bubble Pitou</a><a href="montgolfia.html">Montgolfia</a></div></details>
+  <a class="bouton" href="demo-montgolfia/">Jouer</a></header>
+<main>
+<section class="ouverture"><img class="fond" style="object-position:50% 60%" src="images/decor-ciel.webp" width="2400" height="1340" alt=""><img class="vie" style="--x:7%;--y:40%;--w:clamp(58px,11vw,160px);--d:7s;--t:-2s" src="images/ballon0.webp" alt=""><img class="vie" style="--x:79%;--y:33%;--w:clamp(50px,9vw,136px);--d:9s;--t:-5s" src="images/ballon3.webp" alt=""><img class="vie" style="--x:70%;--y:56%;--w:clamp(34px,6vw,88px);--d:8s;--t:-1s" src="images/ballon2.webp" alt="">
+  <h1 class="logo"><img src="images/mot-montgolfia.webp" width="1212" height="151" alt="Montgolfia"></h1>
+  <picture class="perso"><source media="(prefers-reduced-motion:reduce)" srcset="images/renard-repos-fixe.webp"><source media="(max-width:899px)" srcset="images/renard-repos-tel.webp"><img src="images/renard-repos.webp" width="513" height="665" alt="Le renard aviateur"></picture>
+  <p>Prépare-toi à un tour du monde !</p>
+  <a class="bouton" href="demo-montgolfia/">Jouer à la démo</a><p class="note">En préparation</p></section>
+<section class="bande" id="jouer"><div class="image"><picture><source media="(max-width:899px)" srcset="images/bande-foraine-tel.webp"><img class="fond" src="images/bande-foraine.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><video class="ecran" src="images/film-montgolfia.mp4" poster="images/film-montgolfia.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Une partie de Montgolfia à la fête foraine"></video></div>
+  <div class="texte"><h2>Aligne et décolle</h2><ol class="etapes">
+      <li><span class="numero" style="--b:url(images/piece0.webp)">1</span><h3>Glisse</h3><p>Échange un symbole avec son voisin.</p></li>
+      <li><span class="numero" style="--b:url(images/piece1.webp)">2</span><h3>Aligne</h3><p>Trois pareils côte à côte s’envolent.</p></li>
+      <li><span class="numero" style="--b:url(images/piece3.webp)">3</span><h3>Enchaîne</h3><p>Les symboles tombent, et tout peut repartir.</p></li>
+      <li><span class="numero" style="--b:url(images/piece2.webp)">4</span><h3>Largue les sacs</h3><p>La jauge est pleine ? Touche le renard.</p></li>
+    </ol><a class="bouton" href="demo-montgolfia/">Essayer</a></div></section>
+<section class="pouvoirs voile" id="pouvoirs"><img class="fond" src="images/ciel-nuit.webp" width="2400" height="1340" alt="" loading="lazy" decoding="async"><h2>Plus de trois ? Un pouvoir</h2><p>Aligne-en quatre ou cinq pour les faire apparaître.</p>
+  <ul>
+    <li><img src="images/pm-comete.webp" width="288" height="157" alt="" loading="lazy" decoding="async" style="--d:5.0s;--t:-0.0s"><h3>Les comètes</h3><p>Quatre en ligne : deux boules de feu vident la ligne.</p></li>
+    <li><img src="images/pm-ballon.webp" width="260" height="360" alt="" loading="lazy" decoding="async" style="--d:5.6s;--t:-1.7s"><h3>Le ballon</h3><p>Un carré de quatre : il s’envole vers un objectif.</p></li>
+    <li><img src="images/pm-explosion.webp" width="283" height="283" alt="" loading="lazy" decoding="async" style="--d:6.2s;--t:-3.4s"><h3>L’explosion</h3><p>Cinq en L ou en T : tout saute autour.</p></li>
+    <li><img src="images/pm-boussole.webp" width="270" height="340" alt="" loading="lazy" decoding="async" style="--d:6.8s;--t:-5.1s"><h3>La boussole</h3><p>Cinq en ligne : elle prend toute une couleur.</p></li>
+  </ul>
+</section>
+<section class="galerie" id="voyage"><img class="fond" src="images/ciel-aurore.webp" width="2400" height="1340" alt="" loading="lazy" decoding="async"><h2>Chaque monde a son décor</h2><p>Fête foraine, âge de pierre, galaxie : le voyage ne fait que commencer.</p>
+  <div class="ecrans">
+        <img src="images/montgolfia/m1.webp" width="720" height="1280" alt="Montgolfia : une partie à la fête foraine" loading="lazy" decoding="async">
+        <img src="images/montgolfia/m2.webp" width="720" height="1280" alt="Montgolfia : le menu du jeu" loading="lazy" decoding="async">
+        <img src="images/montgolfia/m3.webp" width="720" height="1280" alt="Montgolfia : une partie à l’âge de pierre" loading="lazy" decoding="async">
+        <img src="images/montgolfia/m4.webp" width="720" height="1280" alt="Montgolfia : une explosion de pièces dans la galaxie" loading="lazy" decoding="async">
+      </div>
+  <a class="bouton" href="demo-montgolfia/">Jouer à la démo</a></section>
+</main>
+<footer><a href="./">Accueil</a><a href="confidentialite-bubble-pitou.html">Confidentialité</a><a data-legal hidden href="mentions-legales.html">Mentions légales</a><a data-contact hidden>Me contacter</a></footer>
+<script src="reglages.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

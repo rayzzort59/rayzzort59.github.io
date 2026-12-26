@@ -107,11 +107,13 @@
     document.body.style.background = d.c; vie(MONDES[m].vie);
   }
   // Qualité automatique : si le téléphone peine, moins d'ambiance, puis 30 images régulières. Jamais de flou.
-  let debutT = 0, etage = 0; const J = { n: 0, s: 0, lents: 0, bon: 0, fige: false };
+  const CLEQ = "demo-pitou-qualite"; let debutT = 0, etage = 0; const J = { n: 0, s: 0, lents: 0, bon: 0, fige: false, arret: false };
+  try { etage = Math.max(0, Math.min(2, +localStorage.getItem(CLEQ) || 0)); } catch (e) { /* navigation privée */ } // un téléphone modeste démarre directement en allégé
+  const noter = () => { try { localStorage.setItem(CLEQ, String(Math.min(2, etage))); } catch (e) { /* navigation privée */ } };
   function jauger(ms) { // ms : temps entre deux images, pendant une partie
-    if (ms > 400 || T - debutT < 1.5) { J.n = J.s = J.lents = 0; return; } J.n++; J.s += ms; if (ms > 26) J.lents++; if (J.n < 120) return; const m = J.s / J.n, l = J.lents / J.n; J.n = J.s = J.lents = 0;
+    if (J.arret) return; if (ms > 400 || T - debutT < 1.5) { J.n = J.s = J.lents = 0; return; } J.n++; J.s += ms; if (ms > 26) J.lents++; if (J.n < 120) return; const m = J.s / J.n, l = J.lents / J.n; J.n = J.s = J.lents = 0;
     if (m > 31 && m < 36 && l > .94 && !etage) return; // iPhone en mode économie d'énergie : 30 images par seconde, régulières
-    if (m > 19.5 || l > .12) { J.bon = 0; if (etage < 2) { etage++; V.forEach((v, i) => { if (etage > 1 || i % 2) v.fin = v.fin || 1; }); } else if (etage < 3 && m > 24) etage = 3; } else if (m < 17.6 && l < .02 && etage && !J.fige && ++J.bon >= 10) { J.fige = true; J.bon = 0; etage--; vie(genre); }
+    if (m > 19.5 || l > .12) { J.bon = 0; if (etage < 2) { etage++; V.forEach((v, i) => { if (etage > 1 || i % 2) v.fin = v.fin || 1; }); } else if (etage < 3 && m > 24) etage = 3; noter(); } else if (m < 17.6 && l < .02 && etage && !J.fige && ++J.bon >= 10) { J.fige = true; J.bon = 0; etage--; noter(); vie(genre); }
   }
   let V = [], genre = "";
   const al = (a, b) => a + Math.random() * (b - a);
@@ -134,7 +136,7 @@
   const calme = () => p && !p.fini && !vol && !traits.length && !eclats.some(e => e.t < 0) && Math.abs(offV - p.off) < .02;
 
   // ---------- tutoriels ----------
-  let tuto = null, tutoT = 0; const etape = () => tuto && tuto.etapes[tuto.i];
+  let tuto = null, tutoT = 0, offerte = ""; const etape = () => tuto && tuto.etapes[tuto.i];
   function tutoFait(quoi) { const e = etape(); if (!e || e.fin !== quoi) return; tuto.i++; tutoT = T; if (!etape()) { sauve.tutos = sauve.tutos || {}; sauve.tutos[niv] = 1; garder(); tuto = null; } }
   const attend = quoi => { const e = etape(); return !e || e.fin === quoi || (quoi === "tir" && e.fin === "pouvoir" && !!pv); }; // pendant une leçon, seul le bon geste répond
   const ouvert = id => Math.max(niv, dispo()) >= Pouvoirs.info(id).niveau; // un pouvoir apparaît à partir de son niveau tutoriel
@@ -149,7 +151,7 @@
   let mondeLa = -1;
   function commencer(n, revoir = false) {
     if (Vies.n <= 0) return plusDeVies();
-    niv = n; p = new Partie(n, TIRS[n - 1][0], Date.now() & 0xffffff, TIRS[n - 1][3]); p.total = TIRS[n - 1][0]; p.seuils = TIRS[n - 1]; vol = null; chutes = []; eclats = []; textes = []; traits = []; pousses.clear(); arrivee = null; vise = null; pv = null; foudre = null; tuto = TUTOS[n] && (revoir || !(sauve.tutos && sauve.tutos[n])) ? { ...TUTOS[n], i: 0 } : null; tutoT = T; if (TUTOS[n]) { if (TUTOS[n].charge) p.charge = 1; const don = TUTOS[n].pouvoir; if (!tuto && don && !Pouvoirs.n(don)) Pouvoirs.ajouter({ [don]: 1 }); } scoreV = 0; finT = 0; debutT = T; annonce = null; chargeV = 0; offV = p.off + 6; main = 1;
+    niv = n; p = new Partie(n, TIRS[n - 1][0], Date.now() & 0xffffff, TIRS[n - 1][3]); p.total = TIRS[n - 1][0]; p.seuils = TIRS[n - 1]; vol = null; chutes = []; eclats = []; textes = []; traits = []; pousses.clear(); arrivee = null; vise = null; pv = null; foudre = null; tuto = TUTOS[n] && (revoir || !(sauve.tutos && sauve.tutos[n])) ? { ...TUTOS[n], i: 0 } : null; tutoT = T; if (TUTOS[n] && TUTOS[n].charge) p.charge = 1; offerte = (TUTOS[n] && TUTOS[n].pouvoir) || ""; // éruption et boule de la leçon : à chaque essai, pas seulement au premier scoreV = 0; finT = 0; debutT = T; annonce = null; chargeV = 0; offV = p.off + 6; main = 1;
     const m = mondeDe(n); Son.couperFanfare(); Son.musique(m); if (m !== mondeLa) { if (mondeLa >= 0) Son.monde(); mondeLa = m; } decor(m, n - debutMonde(m)); sauve.dernier = n; garder(); ecran("jeu"); pitou("repos");
   }
   function ajouterTexte(t, x, y, s, coul) { textes.push({ t, x: Math.max(90, Math.min(L - 90, x)), y, s, coul, a: 0 }); }
@@ -160,13 +162,14 @@
   }
   // ---------- boules à pouvoir ----------
   let pv = null, pvT = 0, foudre = null; const PV = POUVOIRS.liste.map((x, i) => ({ ...x, x: i % 2 ? L - 70 : 70, y: i < 2 ? 342 : 446 })); // y : depuis le bas de l'écran
-  const gratuit = id => tuto && tuto.pouvoir === id; // celui de la leçon est offert
-  function choisirPouvoir(q) { if (!calme() || !ouvert(q.id)) return; if (tuto) { if (!gratuit(q.id) || !attend("choix")) return; pv = q.id; Son.echange(); tutoFait("choix"); return; } if (!Pouvoirs.n(q.id)) { pv = null; proposer(q.id); return; } pv = pv === q.id ? null : q.id; pvT = T; Son.echange(); }
+  const gratuit = id => offerte === id; // la boule de la leçon est prêtée : une par essai, jamais ajoutée à la réserve
+  const depenser = k => { if (gratuit(k)) { offerte = ""; return true; } return Pouvoirs.prendre(k); };
+  function choisirPouvoir(q) { if (!calme() || !ouvert(q.id)) return; if (tuto) { if (tuto.pouvoir !== q.id || !attend("choix")) return; pv = q.id; Son.echange(); tutoFait("choix"); return; } if (!Pouvoirs.n(q.id) && !gratuit(q.id)) { pv = null; proposer(q.id); return; } pv = pv === q.id ? null : q.id; pvT = T; Son.echange(); }
   function tirerPouvoir(a, o) {
     const k = pv; if (k === "lave") {
-      const t = p.perce(o.x, o.y - HAUT, a); if (!gratuit(k) && !Pouvoirs.prendre(k)) return; pv = null; tutoFait("pouvoir"); main = 0; P.bond = P.bond || .001; Son.eruption(); const offAv = p.off, e = p.pouvoir(k, t); traits = [{ pts: t.pts, long: t.long, d: 0, off: offAv }]; montrer(e); fetePouvoir(e); return;
+      const t = p.perce(o.x, o.y - HAUT, a); if (!depenser(k)) return; pv = null; tutoFait("pouvoir"); main = 0; P.bond = P.bond || .001; Son.eruption(); const offAv = p.off, e = p.pouvoir(k, t); traits = [{ pts: t.pts, long: t.long, d: 0, off: offAv }]; montrer(e); fetePouvoir(e); return;
     }
-    const tr = p.trajet(o.x, o.y - HAUT, a); if (!tr || !tr.case || (!gratuit(k) && !Pouvoirs.prendre(k))) return; pv = null; tutoFait("pouvoir"); vol = { k, pouvoir: k, tr, d: 0, off: p.off, dx: P.cx - o.x, dy: P.cy - D * .36 - o.y }; main = 0; P.bond = P.bond || .001; Son.tir();
+    const tr = p.trajet(o.x, o.y - HAUT, a); if (!tr || !tr.case || !depenser(k)) return; pv = null; tutoFait("pouvoir"); vol = { k, pouvoir: k, tr, d: 0, off: p.off, dx: P.cx - o.x, dy: P.cy - D * .36 - o.y }; main = 0; P.bond = P.bond || .001; Son.tir();
   }
   function arriverPouvoir() {
     const [r, c] = vol.tr.case, k = vol.pouvoir, av = p.off; vol = null; if (k === "eclair") foudre = { r, t: 0 }; const e = p.pouvoir(k, [r, c]); eclats.push({ r, c, k, t: -.01 }); montrer(e, .04); if (k === "soleil") Son.eruption(); else Son.combinaison(Math.max(3, e.eclats.length), 2); if (k === "eclair") Son.bravo();
@@ -175,7 +178,7 @@
   function fetePouvoir(e, x = L / 2, y = HAUT + 330) { if (e.tombes.length) Son.chute(e.tombes.length); if (e.points) ajouterTexte("+" + e.points, x, y, 62, "#ffe14a"); if (e.pleine) { Son.pleine(); pitou("rouge", { apres: "rouge" }); } else if (P.geste === "repos" || P.geste === "espoir") pitou("sourire", { fois: 1 }); }
   function dessinerPouvoirs() {
     for (const q of PV) {
-      if (!ouvert(q.id)) continue; const n = Math.max(Pouvoirs.n(q.id), gratuit(q.id) ? 1 : 0), y = H - q.y, on = pv === q.id; g.save(); if (!n) g.globalAlpha = .55; pose("p-" + q.id, q.x, y + Math.sin(T * 1.6 + q.x) * 3, 84, Math.sin(T * 1.3 + q.y) * .09, on ? 1.14 : 1); g.restore();
+      if (!ouvert(q.id)) continue; const n = Pouvoirs.n(q.id) + (gratuit(q.id) ? 1 : 0), y = H - q.y, on = pv === q.id; g.save(); if (!n) g.globalAlpha = .55; pose("p-" + q.id, q.x, y + Math.sin(T * 1.6 + q.x) * 3, 84, Math.sin(T * 1.3 + q.y) * .09, on ? 1.14 : 1); g.restore();
       if (on) { g.beginPath(); g.arc(q.x, y, 55, 0, 7); g.lineWidth = 12; g.strokeStyle = ENCRE; g.stroke(); g.lineWidth = 6; g.strokeStyle = "#ffd23c"; g.stroke(); }
       texte(n ? String(n) : "+", q.x + 32, y + 30, 38, "#fff", ENCRE, .26);
     }
@@ -223,13 +226,25 @@
   document.addEventListener("contextmenu", e => e.preventDefault());
 
   // ---------- dessin ----------
-  function boule(k, x, y, w, i = 0, z = 1) { if (typeof k === "string") { pose("p-" + k, x, y, w * 1.06, T * 1.2, z); return; } pose(k === ROCHE ? "roche" : "b" + k, x, y, w * (k === 3 || k === ROCHE ? .93 : 1.03), etage > 1 ? 0 : Math.sin(T * 1.5 + i * .7) * .07, z); }
+  function boule(k, x, y, w, i = 0, z = 1) { if (typeof k === "string") { pose("p-" + k, x, y, w * 1.06, T * 1.2, z); return; } pose(k === ROCHE ? "roche" : "b" + k, x, y, w * (k === 3 || k === ROCHE ? .93 : 1.03), etage > 0 ? 0 : Math.sin(T * 1.5 + i * .7) * .07, z); }
+  // Téléphone modeste : les boules au calme forment une seule image, refaite seulement quand la grille change. Elle flotte d'un bloc ; les boules bousculées restent dessinées à part.
+  let couche = null, cleCouche = "", basCouche = 0;
+  function dessinerCouche(a1) {
+    const r0 = Math.max(0, Math.floor(Math.min(offV, p.off)) - 1); let cle = r0 + "/" + toile.width + "/", nb = 0, bas = r0; p.chaque((r, c, k) => { if (r < r0 || pousses.has(r * 10 + c) || r * 10 + c === a1) return; cle += r * 10 + c + ":" + k + ","; nb++; if (r > bas) bas = r; }); if (!nb) return;
+    if (cle !== cleCouche) {
+      cleCouche = cle; basCouche = r0; const h = Math.ceil((D * 1.5 + (bas - r0) * RH) * KY); if (!couche) couche = document.createElement("canvas"); if (couche.width !== toile.width || couche.height < h || couche.height > h * 2) { couche.width = toile.width; couche.height = h; }
+      const x = couche.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, couche.width, couche.height); x.setTransform(KX, 0, 0, KY, 0, 0); x.imageSmoothingQuality = "high";
+      p.chaque((r, c, k) => { if (r < r0 || pousses.has(r * 10 + c) || r * 10 + c === a1) return; const w = D * (k === 3 || k === ROCHE ? .93 : 1.03), i = net(k === ROCHE ? "roche" : "b" + k, w), hh = w * i.height / i.width; x.drawImage(i, cx(r, c) - w / 2, D * .75 + (r - r0) * RH - hh / 2, w, hh); });
+    }
+    g.drawImage(couche, 0, ecranY(basCouche) - D * .75 + Math.sin(T * 1.5) * 2.4, couche.width / KX, couche.height / KY);
+  }
   function dessinerGrille(dt) {
     g.save(); g.beginPath(); g.rect(0, HAUT, L, H); g.clip();
     const yl = HAUT + D + (LIMITE - 1) * RH + 10; g.fillStyle = "rgba(43,20,38,.34)"; g.fillRect(0, HAUT, L, yl - HAUT);
     g.strokeStyle = CREME; g.lineWidth = 5; g.setLineDash([20, 16]); g.beginPath(); g.moveTo(10, yl); g.lineTo(L - 10, yl); g.stroke(); g.setLineDash([]);
+    const seule = etage > 0, a1 = arrivee ? arrivee.r * 10 + arrivee.c : -1; if (seule) dessinerCouche(a1);
     p.chaque((r, c, k) => {
-      const y0 = ecranY(r); if (y0 < HAUT - D || y0 > H) return; let x = cx(r, c), y = y0 + Math.sin(T * 1.5 + c * .8 + r * .5) * 2.4; const q = pousses.get(r * 10 + c);
+      if (seule && !pousses.has(r * 10 + c) && r * 10 + c !== a1) return; const y0 = ecranY(r); if (y0 < HAUT - D || y0 > H) return; let x = cx(r, c), y = y0 + Math.sin(seule ? T * 1.5 : T * 1.5 + c * .8 + r * .5) * 2.4; const q = pousses.get(r * 10 + c);
       if (q) { const f = Math.exp(-q.t * 9) * Math.cos(q.t * 22); x += q.x * f; y += q.y * f; }
       if (arrivee && arrivee.r === r && arrivee.c === c) { const f = 1 - Math.min(1, arrivee.t / .07); x += arrivee.x * f; y += arrivee.y * f; }
       boule(k, x, y, D, r * 3 + c);
@@ -248,7 +263,8 @@
     g.restore();
   }
   function dessinerJeu(dt) {
-    if (!(traits.length && eclats.some(e => e.t < 0))) offV += (p.off - offV) * Math.min(1, dt * 7); if (Math.abs(p.off - offV) < .01) offV = p.off;
+    if (!(traits.length && eclats.some(e => e.t < 0))) offV += (p.off - offV) * Math.min(1, dt * 7); // la grille attend que la lave soit passée
+    if (Math.abs(p.off - offV) < .01) offV = p.off;
     dessinerGrille(dt); dessinerVisee(); const o = origine();
     P.penche += (((vise !== null && calme()) ? vise * .09 : 0) - P.penche) * Math.min(1, dt * 10);
     // boules qui tombent, derrière Pitou
@@ -339,7 +355,7 @@ const u = scene.offsetWidth / L * RECUL, [un, deux] = NOM, avec = true; $("logo"
       const deja = sauve.etoiles[niv], e = p.etoiles(); sauve.etoiles[niv] = Math.max(sauve.etoiles[niv] || 0, e); const der = niv === MAXI; if (!der) sauve.dernier = niv + 1; garder();
       const x = bloc("prix"); x.setAttribute("aria-label", e + " étoiles sur 3"); for (let i = 0; i < e; i++) { const s = image("prix"); s.style.animationDelay = .15 + i * .22 + "s"; x.append(s); }
       const change = dernierDuMonde(niv) && !der; let cadeau = null; if (dernierDEtape(niv) && !deja) { const c = POUVOIRS.liste[etapeDe(niv) % POUVOIRS.liste.length]; Pouvoirs.ajouter({ [c.id]: 1 }); cadeau = bloc("cadeau"); cadeau.append(image("p-" + c.id), bloc("", "Cadeau : 1 " + c.nom)); }
-      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite : 250 niveaux et 12 mondes, bientôt sur Android.")], { grand: ["Le site", () => { location.href = "../"; }], ronds: [encore, menu] }); return; }
+      if (der) { fenetre("Bravo !", [x, bloc("gras", "Tu as fini la démo !"), bloc("", "La suite : 250 niveaux et 12 mondes, bientôt sur Android.")], { grand: ["Le site", () => { location.href = "../bubble-pitou.html"; }], ronds: [encore, menu] }); return; }
       fenetre("Gagné !", [x, bloc("points", p.score.toLocaleString("fr-FR")), bloc("", change ? "Nouveau monde : " + MONDES[m + 1].nom : p.tirs > 1 ? p.tirs + " tirs en réserve" : ""), ...(cadeau ? [cadeau] : [])], { grand: der ? ["Carte", () => chemin()] : ["Suivant", () => chemin(niv)], ronds: [encore, menu] });
     } else {
       const n = Vies.n; fenetre("Raté !", [bloc("", p.fini === "plein" ? "Les boules ont dépassé la ligne." : "Il n’y a plus de tirs."), bloc("gras", "Recommence autant que tu veux !")],
@@ -431,9 +447,9 @@ const u = scene.offsetWidth / L * RECUL, [un, deux] = NOM, avec = true; $("logo"
   });
 
   const continuer = () => chemin(), entame = () => p && !p.fini && p.tirs < p.total;
-  $("jouer").onclick = continuer; $("voir").onclick = () => chemin(); $("acheter").onclick = () => { location.href = "../"; }; $("retour").onclick = $("b-retour").onclick = $("c-menu").onclick = accueil; $("aide").onclick = aide;
+  $("jouer").onclick = continuer; $("voir").onclick = () => chemin(); $("acheter").onclick = () => { location.href = "../bubble-pitou.html"; }; $("retour").onclick = $("b-retour").onclick = $("c-menu").onclick = accueil; $("aide").onclick = aide;
   $("croix").onclick = () => {
-    const partir = () => { location.href = "../"; }; if (etat !== "jeu" || !p || p.fini || !entame()) return partir();
+    const partir = () => { location.href = "../bubble-pitou.html"; }; if (etat !== "jeu" || !p || p.fini || !entame()) return partir();
     vise = null; appui = false; Son.pause(true); fenetre("Quitter ?", [bloc("gras", "Tes niveaux gagnés sont gardés."), bloc("petit", "Seule la partie en cours sera perdue.")], { deux: [["Continuer", () => { Son.pause(false); ecran("jeu"); }], ["Quitter", partir]] });
   };
   $("son").onclick = () => fenetre("Réglages", reglages(), { ronds: [["btn-fermer", "Fermer", fermer]] });
@@ -478,15 +494,15 @@ const u = scene.offsetWidth / L * RECUL, [un, deux] = NOM, avec = true; $("logo"
   function image1(t) {
     requestAnimationFrame(image1); if (aFaire.length) aFaire.shift()(); if (etat === "jeu" && p) jauger(t - dernier); dernier = t; if (etage > 2 && t - avant < 30) return; // 30 images régulières plutôt que 40 qui sautent
     const dt = Math.min(.05, Math.max(0, (t - avant) / 1000)); avant = t; T += dt; if (sous === "mondes" || sous === "chemin") return;
-    g.setTransform(KX, 0, 0, KY, 0, 0); g.clearRect(0, 0, L, H); g.imageSmoothingQuality = "high"; vivrePitou(dt); dessinerVie(dt);
+    g.setTransform(KX, 0, 0, KY, 0, 0); g.clearRect(0, 0, L, H); g.imageSmoothingQuality = "medium"; /* « high » coûte 10 images par seconde sur un petit Android, sans différence visible : les pièces sont déjà à leur taille */ vivrePitou(dt); dessinerVie(dt);
     if (p) dessinerJeu(etat === "fenetre" && !p.fini ? 0 : dt);
     else if (menuLa === "accueil") { const b = $("jouer").getBoundingClientRect(), t = $("logo").getBoundingClientRect(), y = enUnites(b.top) + 30, z = y - enUnites(t.bottom); if (b.height) { dessinerPitou(L / 2 + 14, y, Math.max(150, Math.min(400 * RECUL, z * .69))); if (aChauffer.length && !aFaire.length) aChauffer.shift()(L / 2, enUnites(b.top + b.height * .52)); } }
     else if (menuLa === "boutique") { const y0 = enUnites($("packs").getBoundingClientRect().bottom), z = H - 20 - y0; if (z > 190) dessinerPitou(L / 2 + 14, H - 26, Math.min(360, z * .66)); }
   }
-  window.JEU = { get p() { return p; }, get etat() { return etat; }, P, tirer, eruption, commencer, calme, origine, get H() { return H; }, get niv() { return niv; }, accueil, boutique, listeMondes, chemin, dispo, fiche, retour, pauser, get qualite() { return etage; }, lave() { const t = traits[0]; if (!t || t.d <= 0) return null; const [, y] = pointDe(t.pts, t.d), f = Math.min(1, t.d / 620); return { d: t.d, y: HAUT + y - (t.off + (offV - t.off) * f) * RH }; }, carteEntiere() { etages.forEach((e, k) => { if (!e.pan) batirEtage(k); e.pan.hidden = false; }); },
+  window.JEU = { get p() { return p; }, get etat() { return etat; }, P, tirer, eruption, commencer, calme, origine, get H() { return H; }, get niv() { return niv; }, accueil, boutique, listeMondes, chemin, dispo, fiche, retour, pauser, get qualite() { return etage; }, figer(n) { etage = n; J.arret = true; if (genre) vie(genre); }, lave() { const t = traits[0]; if (!t || t.d <= 0) return null; const [, y] = pointDe(t.pts, t.d), f = Math.min(1, t.d / 620); return { d: t.d, y: HAUT + y - (t.off + (offV - t.off) * f) * RH }; }, carteEntiere() { etages.forEach((e, k) => { if (!e.pan) batirEtage(k); e.pan.hidden = false; }); },
     memoire() { // Mo d'images gardées par le jeu, pour les contrôles
       const mo = o => +(o / 1048576).toFixed(1), t = i => (i.width || 0) * (i.height || 0) * 4; let a = 0, b = 0, c = 0; for (const n in G) { for (const v of G[n].bits.values()) a += t(v); } for (const v of [...cache.values(), ...mots.values(), ...Object.values(gains)]) b += t(v);
-      for (const i of document.querySelectorAll(".decor[src],.zone img[src]")) c += i.naturalWidth * i.naturalHeight * 4; return { pitou: mo(a), pieces: mo(b), decors: mo(c), toile: mo(t(toile)), total: mo(a + b + c + t(toile)) };
+      for (const i of document.querySelectorAll(".decor[src],.zone img[src]")) c += i.naturalWidth * i.naturalHeight * 4; return { pitou: mo(a), pieces: mo(b), decors: mo(c), toile: mo(t(toile)), total: mo(a + b + c + t(toile) + (couche ? t(couche) : 0)) };
     }, sansLecon() { sauve.tutos = Object.fromEntries(Object.keys(TUTOS).map(n => [n, 1])); garder(); }, get tuto() { return tuto && { i: tuto.i, fin: etape().fin }; } };
   for (let i = 0; i < 5 && !G.danse.b; i++) { await G.danse.charger(); if (!G.danse.b) await new Promise(ok => setTimeout(ok, 1600)); } G.repos.charger(); $("attente").remove(); accueil(); suivreAchats(); requestAnimationFrame(image1);
   for (const n of ["rouge", "joie", "sourire", "espoir", "dort"]) await G[n].charger();
