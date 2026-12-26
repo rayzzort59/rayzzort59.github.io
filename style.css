@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .barre{position:sticky;top:0;z-index:9;background:var(--encre);border-bottom:4px solid var(--orange);padding:env(safe-area-inset-top) var(--cote) 0;font:400 18px/1 var(--titre)}
 .barre>div{display:flex;align-items:center;justify-content:center;gap:34px;height:calc(var(--barre) - 4px);max-width:1360px;margin:auto}
 .barre a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--creme);text-decoration:none}.barre a:hover{color:var(--or)}
-.barre .site{font-size:23px}.barre .site img{width:38px;border-radius:10px}.barre nav{display:none}
+.barre .site{font-size:26px}.barre nav{display:none}
 
 .scene{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(56px,8svh,96px) var(--cote)}
 .decor{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
@@ -82,7 +82,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ciel{gap:14px;min-height:min(900px,calc(100svh - var(--barre)));padding-block:132px 40px}.ciel .decor{object-position:50% 60%}
 .nuages{position:absolute;left:0;right:0;top:-104px;height:210px;background:url(images/nuages.webp) 50% 0/993px 210px repeat-x;pointer-events:none}
 .ciel .lettrage img{height:auto;width:min(88vw,clamp(300px,74svh,680px))}.ciel .chapeau{margin:-4px 0 4px;color:var(--encre)}.renard img{width:auto;height:clamp(250px,40svh,440px)}
-.b1{--x:4%;--y:42%;--w:78px;--d:7s;--t:-2s}.b2{--x:80%;--y:52%;--w:62px;--d:9s;--t:-5s}.b3{--x:9%;--y:69%;--w:46px;--d:8s;--t:-1s}
+/* les images du jeu : une rangée à faire glisser sur téléphone, deux de chaque côté du renard sur ordinateur */
+.voyage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}.voyage .renard img{margin:auto}
+.ecrans{display:flex;gap:14px;width:calc(100% + 2*var(--cote));margin-inline:calc(var(--cote)*-1);padding:4px var(--cote) 12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.ecrans::-webkit-scrollbar{display:none}
+.ecrans img{flex:none;width:min(56vw,220px);scroll-snap-align:center;border:5px solid var(--encre);border-radius:26px;background:var(--encre)}
+.b1{--x:4%;--y:290px;--w:78px;--d:7s;--t:-2s}.b2{--x:80%;--y:330px;--w:62px;--d:9s;--t:-5s}.b3{--x:9%;--y:450px;--w:46px;--d:8s;--t:-1s}
 
 .pied{position:relative;border-top:4px solid var(--orange);padding:26px var(--cote) calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 30px;font:400 17px/1.2 var(--titre)}
 .pied a{display:inline-flex;align-items:center;min-height:44px}
@@ -113,7 +117,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   @keyframes vient{from{opacity:0}to{opacity:1}}
   .gratuit .decor{object-position:50% 100%}
   .nuages{top:-150px;height:300px;background-size:1418px 300px}.ciel{padding-block:150px 36px}.ciel .bulle{max-width:440px;font-size:22px}
-  .b1{--x:11%;--y:26%;--w:170px}.b2{--x:78%;--y:17%;--w:146px}.b3{--x:67%;--y:45%;--w:92px}
+  .voyage{display:grid;grid-template-columns:repeat(2,minmax(0,212px)) auto repeat(2,minmax(0,212px));justify-content:center;align-items:end;gap:clamp(14px,2vw,28px)}.voyage .renard{grid-column:3;grid-row:1}
+  .ecrans{display:contents}.ecrans img{grid-row:1;width:100%;border-width:6px;border-radius:30px}.ecrans img:nth-child(1){transform:rotate(-4deg)}.ecrans img:nth-child(2){transform:rotate(-1.5deg)}.ecrans img:nth-child(3){grid-column:4;transform:rotate(1.5deg)}.ecrans img:nth-child(4){grid-column:5;transform:rotate(4deg)}
+  .b1{--x:7%;--y:17%;--w:clamp(92px,9vw,132px)}.b2{--x:81%;--y:15%;--w:clamp(92px,9vw,128px)}.b3{--x:2%;--y:46%;--w:78px}
 }
 @media (max-width:1199px){.hero .boule:last-of-type{display:none}}
 @media (min-width:900px) and (max-height:620px){.hero{min-height:560px}}
