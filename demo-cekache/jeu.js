@@ -1,9 +1,10 @@
 // Cékaché : trouver les objets cachés dans le décor, un niveau après l'autre.
 "use strict";
 const $ = i => document.getElementById(i), OUVERTS = window.OUVERTS || 3, N = window.NIVEAUX || {}, DEMO = OUVERTS < 30;
-const LIEUX = [["Le phare", "phare"], ["Le manoir", "manoir"], ["Le château", "chateau"], ["La forêt", "foret"], ["L'atelier", "atelier"], ["La cuisine", "cuisine"]];
+const LIEUX = [["Le phare", "phare"], ["Le manoir", "manoir"], ["Le château", "chateau"], ["La forêt", "foret"], ["L'atelier", "atelier"], ["La cuisine", "cuisine"], ["Le galion", "galion"], ["L'école", "ecole"], ["La gare", "gare"], ["Le village", "village"]];
 const CLE = "objets-perdus-" + (!DEMO ? "complet" : "demo"); // ancien nom gardé ici : le changer effacerait les parties déjà commencées
 let S; try { S = JSON.parse(localStorage.getItem(CLE)); } catch { /* stockage refusé */ } S = Object.assign({ finis: [], cours: null }, S);
+if (S.rang !== 10) { const r = n => n + 5 * Math.floor((n - 1) / 5); S.finis = S.finis.map(r); if (S.cours) S.cours.n = r(S.cours.n); S.rang = 10; } // parties d'avant les lieux à dix niveaux : même niveau, nouveau numéro
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* stockage refusé */ } };
 const ouvert = n => n <= OUVERTS && !!N[n] && (n === 1 || window.LIBRE || S.finis.includes(n - 1) || S.finis.includes(n));
 const prochain = () => { for (let n = 1; n <= OUVERTS; n++) if (N[n] && !S.finis.includes(n)) return n; return null; };
@@ -26,8 +27,9 @@ function ajuster(e, max, min, haut) { // la plus grande taille qui tient dans la
 function accueil() { const f = $("fond-accueil"); if (!f.firstChild && N[0]) { const m = document.createElement("div"); m.className = "monde"; f.append(m); decor(m, 0); } const c = S.cours && S.cours.t.length; $("b-jouer").firstChild.src = c || S.finis.length ? "ui/continuer.webp" : "ui/jouer.webp"; $("b-jouer").setAttribute("aria-label", c || S.finis.length ? "Continuer" : "Jouer"); montrer("accueil"); }
 function liste() {
   const L = $("lieux"), suite = prochain(); L.replaceChildren(); let vise = null; LIEUX.forEach(([nom, img], g) => {
+    if (![...Array(10)].some((_, k) => N[g * 10 + k + 1])) return;
     const s = document.createElement("div"); s.className = "lieu"; s.innerHTML = `<div class="vue" style="background-image:url(ui/lieu-${img}.webp)"></div><img class="cadre" src="ui/cadre-${img}.webp" alt="${nom}" draggable="false"><div class="jetons"></div>`;
-    for (let k = 1; k <= 5; k++) { const n = g * 5 + k, o = ouvert(n), fini = S.finis.includes(n), b = document.createElement("button"); b.className = "jeton"; b.disabled = !o; b.append(image(`ui/j-${!o ? "ferme" : fini ? "fait" : "ouvert"}.webp`)); b.setAttribute("aria-label", `Niveau ${n}${o ? fini ? ", terminé" : "" : ", fermé"}`); if (o) { const t = document.createElement("b"); t.textContent = n; b.append(t); b.onclick = () => jouer(n); } if (n === suite) vise = s; s.lastChild.append(b); }
+    for (let k = 1; k <= 10; k++) { const n = g * 10 + k; if (!N[n]) continue; const o = ouvert(n), fini = S.finis.includes(n), b = document.createElement("button"); b.className = "jeton"; b.disabled = !o; b.append(image(`ui/j-${!o ? "ferme" : fini ? "fait" : "ouvert"}.webp`)); b.setAttribute("aria-label", `Niveau ${n}${o ? fini ? ", terminé" : "" : ", fermé"}`); if (o) { const t = document.createElement("b"); t.textContent = n; b.append(t); b.onclick = () => jouer(n); } if (n === suite) vise = s; s.lastChild.append(b); }
     L.append(s);
   }); montrer("liste"); L.scrollTop = vise ? Math.max(0, vise.offsetTop - L.offsetTop - (L.clientHeight - vise.offsetHeight) / 2) : 0;
 }
@@ -112,7 +114,7 @@ function pause() { if (!P) return; const n = P.n; carton("Pause", P.D.nom, [["co
 function fin() {
   if (P.fini) return; P.fini = true; const n = P.n; if (!S.finis.includes(n)) S.finis.push(n); S.cours = null; garder(); const s = n + 1 <= OUVERTS && N[n + 1] ? n + 1 : null;
   if (s) { carton("Niveau " + n + " terminé !", "Les " + P.D.objets.length + " objets sont retrouvés. Direction : " + N[s].nom.replace(/^./, c => c.toLowerCase()) + ".", [["suivant", "Niveau suivant", () => jouer(s)], ["les-niveaux", "Les niveaux", liste]]); image(dossier(s) + "decor.webp"); }
-  else carton(!DEMO ? "Tout est retrouvé !" : "Démo terminée !", !DEMO ? "Bravo, tu as fini les " + n + " niveaux." : "Bravo ! La suite t'attend au manoir, au château, en forêt, à l'atelier et en cuisine.", [["les-niveaux", "Les niveaux", liste], ["b-accueil", "Accueil", accueil]]);
+  else carton(!DEMO ? "Tout est retrouvé !" : "Démo terminée !", !DEMO ? "Bravo, tu as fini les " + n + " niveaux." : "Bravo ! Le jeu complet t'attend : dix lieux à fouiller et cent niveaux.", [["les-niveaux", "Les niveaux", liste], ["b-accueil", "Accueil", accueil]]);
 }
 
 // ---------- doigts et souris ----------

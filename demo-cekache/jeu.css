@@ -19,10 +19,10 @@ header{flex:none;display:flex;align-items:center;padding:calc(var(--h) + 10px) 1
 header h1{position:absolute;left:0;right:0;pointer-events:none;display:flex;justify-content:center}header h1 img{width:min(64cqw,340px)}
 .rond{width:48px;height:48px;transition:transform .09s;position:relative;z-index:3}
 #lieux,#rayons{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:2px 10px calc(var(--b) + 22px);touch-action:pan-y}#lieux::-webkit-scrollbar,#rayons::-webkit-scrollbar{display:none}
-.lieu{position:relative;margin:0 auto 10px;max-width:560px;aspect-ratio:4.7/4.05}
-.lieu .vue{position:absolute;left:7.5%;top:8.9%;width:85%;height:49.5%;background:center/cover}.lieu .cadre{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.jetons{position:absolute;left:8.5%;right:8.5%;bottom:6.6%;height:24.5%;display:flex;justify-content:space-between;align-items:center}
-.jeton{position:relative;width:19.4%;aspect-ratio:1}.jeton img{position:absolute;inset:0}.jeton b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(19px,5.6cqw,34px);color:#ffeec6}
+.lieu{position:relative;margin:0 auto 10px;max-width:560px;aspect-ratio:4.7/4.95}
+.lieu .vue{position:absolute;left:7.5%;top:7.3%;width:85%;height:40.5%;background:center/cover}.lieu .cadre{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jetons{position:absolute;left:8.5%;right:8.5%;bottom:7.4%;height:33.4%;display:grid;grid-template-columns:repeat(5,19.4%);justify-content:space-between;align-content:space-between}
+.jeton{position:relative;width:100%;aspect-ratio:1}.jeton img{position:absolute;inset:0}.jeton b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(19px,5.6cqw,34px);color:#ffeec6}
 #reserve{max-width:560px;margin:0 auto 8px;aspect-ratio:4.4/1.75;background:url(ui/plateau.webp) center/100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 24px}
 #reserve>b{font-size:clamp(15px,4.4cqw,24px);line-height:1.2;color:#f7dfae}#reserve>#r-achetes{font-size:clamp(13px,3.7cqw,20px)}#reserve p{font-size:clamp(13px,3.6cqw,20px);line-height:1.25}
 #loupes{display:flex;justify-content:center;gap:2.4cqw;margin:2px 0}#loupes img{width:min(10.5cqw,58px);display:block}
