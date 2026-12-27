@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cékaché, le jeu - Rayzzort Game</title>
+<meta name="description" content="Cékaché, le jeu d'objets cachés : 30 niveaux remplis à craquer, six lieux à fouiller et des énigmes. Essaie la démo dans ton navigateur.">
+<meta name="theme-color" content="#120d14">
+<meta property="og:title" content="Cékaché, le jeu - Rayzzort Game">
+<meta property="og:site_name" content="Rayzzort Game">
+<meta property="og:description" content="Cékaché, le jeu d'objets cachés : 30 niveaux remplis à craquer, six lieux à fouiller et des énigmes. Essaie la démo dans ton navigateur.">
+<link rel="icon" href="images/icone-192.png">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preload" href="fonts/lilita-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- adresse -->
+<link rel="canonical" href="https://rayzzort59.github.io/cekache.html">
+<meta property="og:url" content="https://rayzzort59.github.io/cekache.html">
+<meta property="og:image" content="https://rayzzort59.github.io/images/partage-cekache.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /adresse -->
+</head>
+<body>
+<header class="barre"><a class="site" href="./">Rayzzort Game</a>
+  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details><details><summary class="fleche">Cékaché</summary><div class="liste"><a href="cekache.html">Le jeu</a><a href="cekache.html#jouer">Comment jouer</a><a href="cekache.html#indices">Les indices</a><a href="cekache.html#lieux">Les lieux</a></div></details></nav>
+  <details class="court"><summary aria-label="Menu"><span class="burger"><i></i><i></i><i></i></span></summary><div class="liste"><a href="./">Accueil</a><a href="bubble-pitou.html">Bubble Pitou</a><a href="montgolfia.html">Montgolfia</a><a href="cekache.html">Cékaché</a></div></details>
+  <a class="bouton" href="demo-cekache/">Jouer</a></header>
+<main>
+<section class="ouverture cek"><img class="fond" style="object-position:50% 40%" src="images/cekache/fond.webp" width="2400" height="1341" alt="">
+  <h1 class="logo enseigne"><img src="images/cekache/titre.webp" width="1000" height="687" alt="Cékaché"></h1>
+  <div class="perso"><img src="images/cekache/objets.webp" width="900" height="639" alt="Un nain de jardin, un canard, une loupe et d'autres objets à retrouver"></div>
+  <p>Tout est sous tes yeux. Enfin, presque.</p>
+  <a class="bouton" href="demo-cekache/">Jouer à la démo</a><p class="note">Bientôt sur Android</p></section>
+<section class="bande" id="jouer"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande-tel.webp"><img class="fond" src="images/cekache/bande.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><video class="ecran" src="images/cekache/film.mp4" poster="images/cekache/film.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Une partie de Cékaché dans la cuisine du chef"></video></div>
+  <div class="texte"><h2>Cherche et trouve</h2><ol class="etapes">
+      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">1</span><h3>Lis la liste</h3><p>Les objets à trouver sont juste sous le décor.</p></li>
+      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">2</span><h3>Fouille</h3><p>Fais glisser le décor et zoome avec deux doigts.</p></li>
+      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">3</span><h3>Touche</h3><p>Trouvé ! L’objet s’envole vers la liste.</p></li>
+      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">4</span><h3>Résous l’énigme</h3><p>Un objet ne dit pas son nom : à toi de deviner.</p></li>
+    </ol><a class="bouton" href="demo-cekache/">Essayer</a></div></section>
+<section class="pouvoirs voile" id="indices"><picture><source media="(max-width:899px)" srcset="images/cekache/bande2-tel.webp"><img class="fond" src="images/cekache/bande2.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><h2>Bloqué ? Prends la loupe</h2><p>Personne ne reste coincé devant un tas d’objets.</p>
+  <ul>
+    <li><img src="images/cekache/loupe.webp" width="260" height="260" alt="" loading="lazy" decoding="async" style="--d:5.0s;--t:-0.0s"><h3>Cinq indices</h3><p>La loupe entoure un objet que tu cherches.</p></li>
+    <li><img src="images/cekache/reveil.webp" width="300" height="373" alt="" loading="lazy" decoding="async" style="--d:5.6s;--t:-1.7s"><h3>Un cadeau</h3><p>Un indice gratuit revient toutes les 30 minutes.</p></li>
+    <li><img src="images/cekache/coffre.webp" width="300" height="224" alt="" loading="lazy" decoding="async" style="--d:6.2s;--t:-3.4s"><h3>108 énigmes</h3><p>Chacune décrit un objet sans le nommer.</p></li>
+    <li><img src="images/cekache/canard.webp" width="300" height="377" alt="" loading="lazy" decoding="async" style="--d:6.8s;--t:-5.1s"><h3>121 objets</h3><p>Du canard en plastique au vieux coffre.</p></li>
+  </ul>
+</section>
+<section class="galerie cek" id="lieux"><h2>30 niveaux, six lieux</h2><p>Du sol au plafond, il y en a partout.</p>
+  <div class="lieux">
+        <img src="images/cekache/lieu-phare.webp" width="620" height="534" alt="Le phare" loading="lazy" decoding="async">
+        <img src="images/cekache/lieu-manoir.webp" width="620" height="534" alt="Le manoir" loading="lazy" decoding="async">
+        <img src="images/cekache/lieu-chateau.webp" width="620" height="534" alt="Le château" loading="lazy" decoding="async">
+        <img src="images/cekache/lieu-foret.webp" width="620" height="534" alt="La forêt" loading="lazy" decoding="async">
+        <img src="images/cekache/lieu-atelier.webp" width="620" height="534" alt="L'atelier" loading="lazy" decoding="async">
+        <img src="images/cekache/lieu-cuisine.webp" width="620" height="534" alt="La cuisine" loading="lazy" decoding="async">
+      </div>
+  <div class="ecrans">
+        <img src="images/cekache/m1.webp" width="720" height="1280" alt="Cékaché : le menu du jeu" loading="lazy" decoding="async">
+        <img src="images/cekache/m2.webp" width="720" height="1280" alt="Cékaché : la chambre bleue du manoir" loading="lazy" decoding="async">
+        <img src="images/cekache/m3.webp" width="720" height="1280" alt="Cékaché : la cave du château" loading="lazy" decoding="async">
+        <img src="images/cekache/m4.webp" width="720" height="1280" alt="Cékaché : le potager" loading="lazy" decoding="async">
+      </div>
+  <a class="bouton" href="demo-cekache/">Jouer à la démo</a></section>
+</main>
+<footer><a href="./">Accueil</a><a href="confidentialite-bubble-pitou.html">Confidentialité</a><a data-legal hidden href="mentions-legales.html">Mentions légales</a><a data-contact hidden>Me contacter</a></footer>
+<script src="reglages.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

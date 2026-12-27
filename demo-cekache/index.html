@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#062329">
+<title>Cékaché, la démo - Rayzzort Game</title>
+<meta name="description" content="Cinq niveaux de Cékaché à jouer dans ton navigateur : retrouve les objets cachés dans le phare.">
+<link rel="canonical" href="https://rayzzort59.github.io/demo-cekache/">
+<link rel="icon" href="ui/icone-192.png">
+<link rel="stylesheet" href="jeu.css">
+</head>
+<body>
+<div id="col">
+  <button class="rond" id="croix" aria-label="Quitter la démo"><img src="ui/b-croix.webp" alt="" draggable="false"></button>
+  <section id="accueil" class="ecran">
+    <div class="fond" id="fond-accueil"></div>
+    <img id="titre" class="balance" src="ui/titre.webp" alt="Cékaché" draggable="false">
+    <div id="menu">
+      <button class="plaque" id="b-jouer" aria-label="Jouer"><img src="ui/jouer.webp" alt="" draggable="false"></button>
+      <div class="duo"><button class="plaque" id="b-liste" aria-label="Les niveaux"><img src="ui/niveaux.webp" alt="" draggable="false"></button><button class="plaque" id="b-boutique" aria-label="La boutique"><img alt="" draggable="false"></button></div>
+    </div>
+  </section>
+  <section id="liste" class="ecran" hidden>
+    <header><button class="rond" id="b-retour" aria-label="Retour"><img src="ui/b-retour.webp" alt="" draggable="false"></button><h1><img src="ui/t-niveaux.webp" alt="Les niveaux" draggable="false"></h1></header>
+    <div id="lieux"></div>
+  </section>
+  <section id="partie" class="ecran" hidden>
+    <div id="zone"><div id="monde"></div></div>
+    <button class="rond" id="b-pause" aria-label="Pause"><img src="ui/b-pause.webp" alt="" draggable="false"></button>
+    <div id="compte" aria-live="polite"><b id="c-nom"></b><span id="c-nb"></span></div>
+    <button class="rond" id="b-indice" aria-label="Indice"><img src="ui/b-indice.webp" alt="" draggable="false"><b id="i-nb"></b><b id="i-temps" hidden></b></button>
+    <div id="panneau"><div id="cadre-enigme"><b id="e-nom">Énigme : quel objet suis-je ?</b><p id="enigme"></p></div><div id="cases"></div></div>
+  </section>
+  <div id="vol"></div>
+  <section id="boutique" class="ecran entre" hidden>
+    <header><button class="rond" id="b-ferme" aria-label="Retour"><img src="ui/b-retour.webp" alt="" draggable="false"></button><h1><img alt="La boutique" draggable="false"></h1></header>
+    <div id="rayons">
+      <div id="reserve"><b>Ta réserve d'indices</b><div id="loupes"></div><b id="r-achetes" hidden></b><p id="r-temps"></p></div>
+      <button class="fiche" id="b-pub" hidden><img class="lot" alt="" draggable="false"><b>1 indice</b><span class="prix">Voir une pub</span></button>
+      <div id="rayon"></div>
+      <p id="b-note">Les achats ouvriront à la sortie du jeu sur Google Play.</p>
+    </div>
+  </section>
+  <div id="voile" hidden><div id="carton"><h2 id="k-titre"></h2><p id="k-texte"></p><div id="k-boutons"></div></div></div>
+  <p id="attente" hidden>Chargement…</p>
+</div>
+<p id="tourner">Redresse ton téléphone pour jouer.</p>
+<script>window.OUVERTS=5</script>
+<script src="niveaux.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>
