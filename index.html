@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rayzzort Game : Bubble Pitou, Montgolfia et Cékaché</title>
-<meta name="description" content="Trois jeux mobiles à essayer tout de suite dans ton navigateur : Bubble Pitou, le petit volcan, Montgolfia, le tour du monde en ballon, et Cékaché, les objets cachés.">
+<meta name="description" content="Trois jeux mobiles à essayer tout de suite dans ton navigateur : Bubble Pitou, le petit volcan, Montgolfia, le tour du monde en ballon, et Cékaché, l’aventure d’objets cachés.">
 <meta name="theme-color" content="#120d14">
 <meta property="og:title" content="Rayzzort Game : Bubble Pitou, Montgolfia et Cékaché">
 <meta property="og:site_name" content="Rayzzort Game">
-<meta property="og:description" content="Trois jeux mobiles à essayer tout de suite dans ton navigateur : Bubble Pitou, le petit volcan, Montgolfia, le tour du monde en ballon, et Cékaché, les objets cachés.">
+<meta property="og:description" content="Trois jeux mobiles à essayer tout de suite dans ton navigateur : Bubble Pitou, le petit volcan, Montgolfia, le tour du monde en ballon, et Cékaché, l’aventure d’objets cachés.">
 <link rel="icon" href="images/icone-192.png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="preload" href="fonts/lilita-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
 </head>
 <body>
 <header class="barre"><a class="site" href="./">Rayzzort Game</a>
-  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details><details><summary class="fleche">Cékaché</summary><div class="liste"><a href="cekache.html">Le jeu</a><a href="cekache.html#jouer">Comment jouer</a><a href="cekache.html#indices">Les indices</a><a href="cekache.html#lieux">Les lieux</a></div></details></nav>
+  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details><details><summary class="fleche">Cékaché</summary><div class="liste"><a href="cekache.html">Le jeu</a><a href="cekache.html#jouer">Comment jouer</a><a href="cekache.html#histoire">L’histoire</a><a href="cekache.html#pieces">Les 10 niveaux</a></div></details></nav>
   <details class="court"><summary aria-label="Menu"><span class="burger"><i></i><i></i><i></i></span></summary><div class="liste"><a href="./">Accueil</a><a href="bubble-pitou.html">Bubble Pitou</a><a href="montgolfia.html">Montgolfia</a><a href="cekache.html">Cékaché</a></div></details>
   <details class="jouer"><summary>Jouer</summary><div class="liste"><a href="demo/">Bubble Pitou</a><a href="demo-montgolfia/">Montgolfia</a><a href="demo-cekache/">Cékaché</a></div></details></header>
 <main>
@@ -39,18 +39,17 @@
     <picture class="perso"><source media="(prefers-reduced-motion:reduce)" srcset="images/renard-repos-fixe.webp"><source media="(max-width:899px)" srcset="images/renard-repos-mini.webp"><img src="images/renard-repos-tel.webp" width="417" height="540" alt="Le renard aviateur"></picture>
     <p>Prépare-toi à un tour du monde !</p>
     <a class="bouton" href="demo-montgolfia/">Jouer à la démo</a><a class="suite" href="montgolfia.html">Voir le jeu</a></div>
-  <!-- cekache --><div class="jeu cek"><img class="fond" src="images/cekache/panneau.webp" width="1100" height="1463" alt="">
-    <h2 class="logo enseigne"><a href="cekache.html"><img src="images/cekache/titre.webp" width="1000" height="687" alt="Cékaché"></a></h2>
-    <div class="perso"><img src="images/cekache/objets.webp" width="900" height="639" alt="Un nain de jardin, un canard, une loupe et d'autres objets à retrouver"></div>
-    <p>Tout est sous tes yeux. Enfin, presque.</p>
-    <a class="bouton" href="demo-cekache/">Jouer à la démo</a><a class="suite" href="cekache.html">Voir le jeu</a></div><!-- /cekache -->
+  <!-- cekache --><div class="jeu cek"><picture><source media="(max-width:899px) and (orientation:landscape)" srcset="images/cekache/fond.webp"><img class="fond" src="images/cekache/panneau.webp" width="1100" height="1499" alt=""></picture>
+    <h2 class="logo enseigne"><a href="cekache.html"><img src="images/cekache/titre.webp" width="1200" height="433" alt="Cékaché"></a></h2>
+    <p>Le gardien du phare a disparu. Il t’a laissé le chemin.</p>
+    <a class="bouton" href="demo-cekache/">Jouer aux 10 niveaux</a><a class="suite" href="cekache.html">Voir le jeu</a></div><!-- /cekache -->
 </section>
 <section class="bande sans"><div class="image"><picture><source media="(max-width:899px)" srcset="images/bande-mine-tel.webp"><img class="fond" src="images/bande-mine.webp" width="1800" height="1188" alt="" loading="lazy" decoding="async"></picture><img src="images/film.webp" width="720" height="1280" alt="" class="ecran" loading="lazy" decoding="async"></div>
   <div class="texte"><h2>Bubble Pitou<br>250 niveaux<br>de lave</h2><p>12 mondes, quatre pouvoirs et un petit volcan qui déborde. Trois boules pareilles ? Elles éclatent.</p><a class="bouton" href="bubble-pitou.html">Voir le jeu</a></div></section>
 <section class="bande g sans"><div class="image"><picture><source media="(max-width:899px)" srcset="images/bande-foraine-tel.webp"><img class="fond" src="images/bande-foraine.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><img src="images/film-montgolfia.webp" width="720" height="1280" alt="" class="ecran" loading="lazy" decoding="async"></div>
   <div class="texte"><h2>Montgolfia<br>un tour<br>du monde</h2><p>Aligne les symboles, lance les ballons et largue les sacs de sable. Chaque monde a son décor.</p><a class="bouton" href="montgolfia.html">Voir le jeu</a></div></section>
-<!-- bande cekache --><section class="bande sans"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande-tel.webp"><img class="fond" src="images/cekache/bande.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><img src="images/cekache/film.webp" width="720" height="1280" alt="" class="ecran" loading="lazy" decoding="async"></div>
-  <div class="texte"><h2>Cékaché<br>100 niveaux<br>à fouiller</h2><p>Un phare, un château, un galion, une gare : des objets partout, et des énigmes pour les retrouver.</p><a class="bouton" href="cekache.html">Voir le jeu</a></div></section><!-- /bande cekache -->
+<!-- bande cekache --><section class="bande couche"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande-tel.webp"><img class="fond" src="images/cekache/bande.webp" width="2000" height="733" alt="" loading="lazy" decoding="async"></picture><img class="ecran" src="images/cekache/film.webp" width="1280" height="576" alt="" loading="lazy" decoding="async"></div>
+  <div class="texte"><h2>Cékaché<br>10 niveaux<br>à fouiller</h2><p>Un phare éteint, des objets partout, des énigmes et une piste à suivre de pièce en pièce.</p><a class="bouton" href="cekache.html">Voir le jeu</a></div></section><!-- /bande cekache -->
 <section class="pouvoirs"><h2>À chaque jeu ses pouvoirs</h2><p>De quoi faire exploser les niveaux qui résistent.</p>
   <ul>
     <li><img src="images/g-arc.webp" width="294" height="295" alt="" loading="lazy" decoding="async" style="--d:5.0s;--t:-0.0s"><h3>Arc-en-ciel</h3></li>

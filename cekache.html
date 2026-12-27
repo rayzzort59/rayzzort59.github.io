@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cékaché, le jeu - Rayzzort Game</title>
-<meta name="description" content="Cékaché, le jeu d'objets cachés : 100 niveaux remplis à craquer, dix lieux à fouiller et des énigmes. Essaie la démo dans ton navigateur.">
+<meta name="description" content="Cékaché, l'aventure d'objets cachés : le gardien du phare a disparu. Dix niveaux à fouiller, des énigmes et une piste à suivre, à jouer tout de suite dans ton navigateur.">
 <meta name="theme-color" content="#120d14">
 <meta property="og:title" content="Cékaché, le jeu - Rayzzort Game">
 <meta property="og:site_name" content="Rayzzort Game">
-<meta property="og:description" content="Cékaché, le jeu d'objets cachés : 100 niveaux remplis à craquer, dix lieux à fouiller et des énigmes. Essaie la démo dans ton navigateur.">
+<meta property="og:description" content="Cékaché, l'aventure d'objets cachés : le gardien du phare a disparu. Dix niveaux à fouiller, des énigmes et une piste à suivre, à jouer tout de suite dans ton navigateur.">
 <link rel="icon" href="images/icone-192.png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="preload" href="fonts/lilita-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,50 +24,47 @@
 </head>
 <body>
 <header class="barre"><a class="site" href="./">Rayzzort Game</a>
-  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details><details><summary class="fleche">Cékaché</summary><div class="liste"><a href="cekache.html">Le jeu</a><a href="cekache.html#jouer">Comment jouer</a><a href="cekache.html#indices">Les indices</a><a href="cekache.html#lieux">Les lieux</a></div></details></nav>
+  <nav class="menu" aria-label="Les jeux"><details><summary class="fleche">Bubble Pitou</summary><div class="liste"><a href="bubble-pitou.html">Le jeu</a><a href="bubble-pitou.html#jouer">Comment jouer</a><a href="bubble-pitou.html#pouvoirs">Les pouvoirs</a><a href="bubble-pitou.html#mondes">Les 12 mondes</a></div></details><details><summary class="fleche">Montgolfia</summary><div class="liste"><a href="montgolfia.html">Le jeu</a><a href="montgolfia.html#jouer">Comment jouer</a><a href="montgolfia.html#pouvoirs">Les pouvoirs</a><a href="montgolfia.html#voyage">Le voyage</a></div></details><details><summary class="fleche">Cékaché</summary><div class="liste"><a href="cekache.html">Le jeu</a><a href="cekache.html#jouer">Comment jouer</a><a href="cekache.html#histoire">L’histoire</a><a href="cekache.html#pieces">Les 10 niveaux</a></div></details></nav>
   <details class="court"><summary aria-label="Menu"><span class="burger"><i></i><i></i><i></i></span></summary><div class="liste"><a href="./">Accueil</a><a href="bubble-pitou.html">Bubble Pitou</a><a href="montgolfia.html">Montgolfia</a><a href="cekache.html">Cékaché</a></div></details>
   <a class="bouton" href="demo-cekache/">Jouer</a></header>
 <main>
-<section class="ouverture cek"><img class="fond" style="object-position:50% 40%" src="images/cekache/fond.webp" width="2400" height="1341" alt="">
-  <h1 class="logo enseigne"><img src="images/cekache/titre.webp" width="1000" height="687" alt="Cékaché"></h1>
-  <div class="perso"><img src="images/cekache/objets.webp" width="900" height="639" alt="Un nain de jardin, un canard, une loupe et d'autres objets à retrouver"></div>
-  <p>Tout est sous tes yeux. Enfin, presque.</p>
-  <a class="bouton" href="demo-cekache/">Jouer à la démo</a><p class="note">Bientôt sur Android</p></section>
-<section class="bande" id="jouer"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande-tel.webp"><img class="fond" src="images/cekache/bande.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><video class="ecran" src="images/cekache/film.mp4" poster="images/cekache/film.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Une partie de Cékaché dans la cuisine du chef"></video></div>
+<section class="ouverture cek"><picture><source media="(max-width:899px) and (orientation:portrait)" srcset="images/cekache/fond-tel.webp"><img class="fond" src="images/cekache/fond.webp" width="2400" height="1140" alt="" fetchpriority="high"></picture>
+  <h1 class="logo enseigne"><img src="images/cekache/titre.webp" width="1200" height="433" alt="Cékaché"></h1>
+  <p>Le gardien du phare a disparu.<br>Il t’a laissé le chemin.</p>
+  <a class="bouton" href="demo-cekache/">Jouer aux 10 niveaux</a><p class="note">Téléphone couché. Bientôt sur Android.</p></section>
+<section class="bande couche" id="jouer"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande-tel.webp"><img class="fond" src="images/cekache/bande.webp" width="2000" height="733" alt="" loading="lazy" decoding="async"></picture><video class="ecran" src="images/cekache/film.mp4" poster="images/cekache/film.webp" width="1280" height="576" muted loop playsinline preload="none" aria-label="Une partie de Cékaché dans la salle des machines du phare"></video></div>
   <div class="texte"><h2>Cherche et trouve</h2><ol class="etapes">
       <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">1</span><h3>Lis la liste</h3><p>Les objets à trouver sont juste sous le décor.</p></li>
-      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">2</span><h3>Fouille</h3><p>Fais glisser le décor et zoome avec deux doigts.</p></li>
+      <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">2</span><h3>Fouille</h3><p>Toute la pièce tient à l’écran. Zoome avec deux doigts.</p></li>
       <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">3</span><h3>Touche</h3><p>Trouvé ! L’objet s’envole vers la liste.</p></li>
       <li><span class="numero" style="--b:url(images/cekache/jeton.webp)">4</span><h3>Résous l’énigme</h3><p>Un objet ne dit pas son nom : à toi de deviner.</p></li>
     </ol><a class="bouton" href="demo-cekache/">Essayer</a></div></section>
-<section class="pouvoirs voile" id="indices"><picture><source media="(max-width:899px)" srcset="images/cekache/bande2-tel.webp"><img class="fond" src="images/cekache/bande2.webp" width="1600" height="1056" alt="" loading="lazy" decoding="async"></picture><h2>Bloqué ? Prends la loupe</h2><p>Personne ne reste coincé devant un tas d’objets.</p>
+<section class="bande couche g" id="histoire"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande2-tel.webp"><img class="fond" src="images/cekache/bande2.webp" width="2000" height="733" alt="" loading="lazy" decoding="async"></picture><img class="ecran" src="images/cekache/ecran-carnet.webp" width="1280" height="576" alt="Une page du carnet : le chat de pierre était creux" loading="lazy" decoding="async"></div>
+  <div class="texte"><h2>Suis la piste<br>d’Anselme</h2><p>Depuis quarante ans, ton grand-père garde le phare. Cette nuit, la lampe ne s’est pas allumée. Dans chaque pièce, un objet cache un mot de sa main, et ce mot mène à la pièce suivante.</p><a class="bouton" href="demo-cekache/">Commencer</a></div></section>
+<section class="galerie cek" id="pieces"><h2>10 niveaux, un phare entier</h2><p>Du bureau au hangar à bateaux, il y en a partout.</p>
+  <div class="pieces">
+    <figure><picture><source media="(min-width:900px)" srcset="images/cekache/piece-1-large.webp"><img src="images/cekache/piece-1.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>1</b> Le bureau du gardien</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-2.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>2</b> La chambre du gardien</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-3.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>3</b> La cuisine du gardien</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-4.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>4</b> La réserve de vivres</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-5.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>5</b> La remise du phare</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-6.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>6</b> La salle des machines</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-7.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>7</b> Le poste de radio</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-8.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>8</b> La salle de la lanterne</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-9.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>9</b> La terrasse du phare</figcaption></figure>
+    <figure><picture><img src="images/cekache/piece-10.webp" width="1000" height="417" alt="" loading="lazy" decoding="async"></picture><figcaption><b>10</b> Le hangar à bateaux</figcaption></figure>
+  </div>
+  <a class="bouton" href="demo-cekache/">Jouer aux 10 niveaux</a></section>
+<section class="pouvoirs voile" id="indices"><picture><source media="(max-width:899px)" srcset="images/cekache/bande3-tel.webp"><img class="fond" src="images/cekache/bande3.webp" width="2000" height="733" alt="" loading="lazy" decoding="async"></picture><h2>Bloqué ? Prends la loupe</h2><p>Personne ne reste coincé devant un tas d’objets.</p>
   <ul>
-    <li><img src="images/cekache/loupe.webp" width="260" height="260" alt="" loading="lazy" decoding="async" style="--d:5.0s;--t:-0.0s"><h3>Cinq indices</h3><p>La loupe entoure un objet que tu cherches.</p></li>
+    <li><img src="images/cekache/loupe.webp" width="200" height="200" alt="" loading="lazy" decoding="async" style="--d:5.0s;--t:-0.0s"><h3>Cinq indices</h3><p>La loupe entoure un objet que tu cherches.</p></li>
     <li><img src="images/cekache/reveil.webp" width="300" height="373" alt="" loading="lazy" decoding="async" style="--d:5.6s;--t:-1.7s"><h3>Un cadeau</h3><p>Un indice gratuit revient toutes les 30 minutes.</p></li>
-    <li><img src="images/cekache/coffre.webp" width="300" height="224" alt="" loading="lazy" decoding="async" style="--d:6.2s;--t:-3.4s"><h3>423 énigmes</h3><p>Chacune décrit un objet sans le nommer.</p></li>
-    <li><img src="images/cekache/canard.webp" width="300" height="377" alt="" loading="lazy" decoding="async" style="--d:6.8s;--t:-5.1s"><h3>164 objets</h3><p>Du canard en plastique au vieux coffre.</p></li>
+    <li><img src="images/cekache/telephone.webp" width="400" height="579" alt="" loading="lazy" decoding="async" style="--d:6.2s;--t:-3.4s"><h3>40 énigmes</h3><p>Chacune décrit un objet sans le nommer.</p></li>
+    <li><img src="images/cekache/chat.webp" width="398" height="647" alt="" loading="lazy" decoding="async" style="--d:6.8s;--t:-5.1s"><h3>74 objets</h3><p>Du chat de pierre à la bouée de sauvetage.</p></li>
   </ul>
 </section>
-<section class="galerie cek" id="lieux"><h2>100 niveaux, dix lieux</h2><p>Du sol au plafond, il y en a partout.</p>
-  <div class="lieux">
-        <img src="images/cekache/lieu-phare.webp" width="620" height="653" alt="Le phare" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-manoir.webp" width="620" height="653" alt="Le manoir" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-chateau.webp" width="620" height="653" alt="Le château" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-foret.webp" width="620" height="653" alt="La forêt" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-atelier.webp" width="620" height="653" alt="L'atelier" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-cuisine.webp" width="620" height="653" alt="La cuisine" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-galion.webp" width="620" height="653" alt="Le galion" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-ecole.webp" width="620" height="653" alt="L'école" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-gare.webp" width="620" height="653" alt="La gare" loading="lazy" decoding="async">
-        <img src="images/cekache/lieu-village.webp" width="620" height="653" alt="Le village" loading="lazy" decoding="async">
-      </div>
-  <div class="ecrans">
-        <img src="images/cekache/m1.webp" width="720" height="1280" alt="Cékaché : le menu du jeu" loading="lazy" decoding="async">
-        <img src="images/cekache/m2.webp" width="720" height="1280" alt="Cékaché : le pont du galion" loading="lazy" decoding="async">
-        <img src="images/cekache/m3.webp" width="720" height="1280" alt="Cékaché : l’épicerie du village" loading="lazy" decoding="async">
-        <img src="images/cekache/m4.webp" width="720" height="1280" alt="Cékaché : la place du village" loading="lazy" decoding="async">
-      </div>
-  <a class="bouton" href="demo-cekache/">Jouer à la démo</a></section>
+<section class="bande couche" id="suite"><div class="image"><picture><source media="(max-width:899px)" srcset="images/cekache/bande4-tel.webp"><img class="fond" src="images/cekache/bande4.webp" width="2000" height="1320" alt="" loading="lazy" decoding="async"></picture><img class="ecran" src="images/cekache/ecran-carte.webp" width="1280" height="576" alt="La carte de l’aventure : le phare, puis le galion" loading="lazy" decoding="async"></div>
+  <div class="texte"><h2>Et après<br>le phare ?</h2><p>La marée descend et découvre la coque d’un vieux galion. Ce deuxième chapitre se prépare.</p><a class="bouton" href="demo-cekache/">Jouer au premier</a></div></section>
 </main>
 <footer><a href="./">Accueil</a><a href="confidentialite.html">Confidentialité</a><a data-legal hidden href="mentions-legales.html">Mentions légales</a><a data-contact hidden>Me contacter</a></footer>
 <script src="reglages.js"></script>
